@@ -346,7 +346,9 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 - /admin accounts (2026-12-01): + ADD ACCOUNT and a pencil EDIT on each account card
   (name, email, new password, Team/Partner, Admin access). Runs `public.admin_save_user`
   (admins only, checked in the DB; you cannot remove your own admin access; partners
-  cannot be admins). DB: `supabase/deals_v5_admin_accounts.sql`.
+  cannot be admins). DB: `supabase/deals_v5_admin_accounts.sql`. DELETE ACCOUNT in the
+  edit sheet runs `public.admin_delete_user` (admins only, not yourself); the person's
+  deals are kept and become "House Junkies" (created_by set null). DB: `deals_v6_admin_delete.sql`.
 - /deals partners (Dominic, 2026-11-26): outside wholesalers (e.g. Evan Rocha, Central
   Valley Homebuyer) are in `public.partners`. Same app and login; the DB limits them to
   their own deals (`deal_directory()` returns only theirs, Team Deals is hidden) and the

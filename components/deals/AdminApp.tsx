@@ -156,6 +156,7 @@ function AdminDashboard() {
           onClose={() => setEditing(null)}
           onSaved={async () => {
             setEditing(null);
+            setOwner("");
             await load();
           }}
         />
@@ -353,6 +354,25 @@ function AccountEditor({
   const [admin, setAdmin] = useState(account?.is_admin ?? false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [myId, setMyId] = useState<string | null>(null);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setMyId(data.session?.user.id ?? null));
+  }, [supabase]);
+
+  // Deletes the login only. Their deals stay and show as "House Junkies".
+  async function remove() {
+    if (!account) return;
+    const ok = window.confirm(
+      `Delete ${account.display_name}'s account?\n\nThey will not be able to sign in. Their deals stay and will show as "House Junkies". This cannot be undone.`,
+    );
+    if (!ok) return;
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.rpc("admin_delete_user", { p_id: account.id });
+    setBusy(false);
+    if (error) return setError(error.message);
+    await onSaved();
+  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -440,6 +460,16 @@ function AccountEditor({
             CANCEL
           </button>
         </div>
+        {account && myId && account.id !== myId && (
+          <button
+            type="button"
+            onClick={remove}
+            disabled={busy}
+            className="w-full rounded-xl border border-red-500/40 py-3 text-sm font-extrabold tracking-wide text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+          >
+            DELETE ACCOUNT
+          </button>
+        )}
       </form>
     </div>
   );
