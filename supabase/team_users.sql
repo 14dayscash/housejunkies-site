@@ -65,8 +65,8 @@ set search_path = public, auth
 as $$
   update auth.users u
     set raw_user_meta_data = coalesce(u.raw_user_meta_data, '{}'::jsonb)
-      || jsonb_build_object('display_name', trim(display_name), 'full_name', trim(display_name))
-    where u.email = lower(trim(email))
+      || jsonb_build_object('display_name', trim($2), 'full_name', trim($2))
+    where u.email = lower(trim($1))
   returning 'Renamed ' || u.email;
 $$;
 

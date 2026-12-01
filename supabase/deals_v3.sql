@@ -74,7 +74,7 @@ security definer
 set search_path = public, auth
 as $$
   insert into public.admins (user_id)
-  select u.id from auth.users u where u.email = lower(trim(email))
+  select u.id from auth.users u where u.email = lower(trim($1))
   on conflict (user_id) do nothing
   returning 'Admin added';
 $$;
@@ -87,7 +87,7 @@ set search_path = public, auth
 as $$
   delete from public.admins a
   using auth.users u
-  where a.user_id = u.id and u.email = lower(trim(email))
+  where a.user_id = u.id and u.email = lower(trim($1))
   returning 'Admin removed';
 $$;
 

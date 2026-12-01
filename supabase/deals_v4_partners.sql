@@ -150,7 +150,7 @@ security definer
 set search_path = public, auth
 as $$
   insert into public.partners (user_id)
-  select u.id from auth.users u where u.email = lower(trim(email))
+  select u.id from auth.users u where u.email = lower(trim($1))
   on conflict (user_id) do nothing
   returning 'Partner added';
 $$;

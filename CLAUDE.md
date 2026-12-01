@@ -337,6 +337,12 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   Finders Fees" headline (open deals only, no extra subtext), one color per status
   (`STATUS_COLORS` in `components/deals/ui.tsx`), slide/count-up/confetti motion
   (keyframes at the end of `app/globals.css`). Keep new screens in this style.
+- 2026-12-01 incident: `private.make_admin` / `make_partner` / `set_display_name` used a
+  parameter named `email`, which Postgres read as the `auth.users.email` column, so they
+  matched EVERY user. Running the team list made all 22 accounts admins and partners.
+  Fixed (they now use `$1`/`$2`) and the lists were reset: admins = Dominic, Abel;
+  partners = Evan Rocha, Michael Candell, Arnold Valencia, MOB Strategies. In SQL
+  functions never name a parameter the same as a column it is compared to.
 - /deals partners (Dominic, 2026-11-26): outside wholesalers (e.g. Evan Rocha, Central
   Valley Homebuyer) are in `public.partners`. Same app and login; the DB limits them to
   their own deals (`deal_directory()` returns only theirs, Team Deals is hidden) and the
