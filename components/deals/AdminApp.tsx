@@ -16,7 +16,7 @@ import {
 } from "@/lib/deals/calc";
 import { DealsShell } from "./Shell";
 import { DealDetail } from "./DealDetail";
-import { HouseIcon, StatusPill, inputCls, statusBar, statusText } from "./ui";
+import { CheckIcon, HouseIcon, PencilIcon, StatusPill, btnGhost, btnPrimary, inputCls, statusBar, statusText } from "./ui";
 import { signedPhotoUrls } from "@/lib/deals/photos";
 
 type Account = {
@@ -68,6 +68,7 @@ function AdminDashboard() {
   const [deals, setDeals] = useState<Deal[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [partnerIds, setPartnerIds] = useState<Set<string>>(new Set());
+  const [editing, setEditing] = useState<Account | "new" | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -148,6 +149,18 @@ function AdminDashboard() {
     <div className="space-y-8">
       {error && <p className="rounded-xl bg-red-500/10 p-4 text-sm font-semibold text-red-300">{error}</p>}
 
+      {editing && (
+        <AccountEditor
+          account={editing === "new" ? null : editing}
+          isPartner={editing !== "new" && partnerIds.has(editing.id)}
+          onClose={() => setEditing(null)}
+          onSaved={async () => {
+            setEditing(null);
+            await load();
+          }}
+        />
+      )}
+
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {topStats.map((s) => (
           <div key={s.label} className="hj-rise rounded-xl border border-white/10 bg-gradient-to-br from-[#1f1f1f] to-brand-black p-4 text-white">
@@ -174,22 +187,29 @@ function AdminDashboard() {
       </div>
 
       <section>
-        <h2 className="mb-3 text-xl font-extrabold text-white">ACCOUNTS</h2>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-xl font-extrabold text-white">ACCOUNTS</h2>
+          <button onClick={() => setEditing("new")} className={`${btnPrimary} px-4 py-2.5 text-sm`}>
+            + ADD ACCOUNT
+          </button>
+        </div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {accounts.map((a) => (
-            <li key={a.id}>
+            <li key={a.id} className="relative">
               <button
                 onClick={() => setOwner(owner === a.id ? "" : a.id)}
-                className={`w-full rounded-xl border bg-brand-charcoal p-4 text-left transition-colors ${
+                className={`w-full rounded-xl border bg-brand-charcoal p-4 pr-14 text-left transition-colors ${
                   owner === a.id ? "border-brand-yellow-dark ring-2 ring-brand-yellow/50" : "border-white/10 hover:border-white/25"
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <p className="font-bold text-white">{a.display_name}</p>
-                  {a.is_admin && <span className="rounded-full bg-brand-yellow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black">Admin</span>}
-                  {partnerIds.has(a.id) && <span className="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-300">Partner</span>}
-                </div>
+                <p className="font-bold text-white">{a.display_name}</p>
                 <p className="break-all text-sm text-gray-400">{a.email}</p>
+                {(a.is_admin || partnerIds.has(a.id)) && (
+                  <p className="mt-2 flex gap-2">
+                    {a.is_admin && <span className="rounded-full bg-brand-yellow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black">Admin</span>}
+                    {partnerIds.has(a.id) && <span className="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-300">Partner</span>}
+                  </p>
+                )}
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div className="rounded-lg bg-white/5 px-3 py-2">
                     <dt className="text-xs font-bold uppercase tracking-wide text-gray-400">Deals</dt>
@@ -200,6 +220,13 @@ function AdminDashboard() {
                     <dd className="font-bold text-white">{a.last_sign_in_at ? shortDate(a.last_sign_in_at) : "Never"}</dd>
                   </div>
                 </dl>
+              </button>
+              <button
+                onClick={() => setEditing(a)}
+                aria-label={`Edit ${a.display_name}`}
+                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand-yellow text-black transition active:scale-90 hover:bg-brand-yellow-dark"
+              >
+                <PencilIcon className="h-4 w-4" />
               </button>
             </li>
           ))}
@@ -302,5 +329,118 @@ function AdminDealCard({ deal, owner, cover, onOpen }: { deal: Deal; owner: stri
         </span>
       </button>
     </li>
+  );
+}
+
+// Add Account / Edit Account sheet. Saving runs public.admin_save_user, which
+// only works for admins (checked in the database).
+function AccountEditor({
+  account,
+  isPartner,
+  onClose,
+  onSaved,
+}: {
+  account: Account | null;
+  isPartner: boolean;
+  onClose: () => void;
+  onSaved: () => Promise<void>;
+}) {
+  const supabase = dealsSupabase()!;
+  const [name, setName] = useState(account?.display_name ?? "");
+  const [email, setEmail] = useState(account?.email ?? "");
+  const [password, setPassword] = useState("");
+  const [partner, setPartner] = useState(isPartner);
+  const [admin, setAdmin] = useState(account?.is_admin ?? false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.rpc("admin_save_user", {
+      p_id: account?.id ?? null,
+      p_name: name,
+      p_email: email,
+      p_password: password,
+      p_partner: partner,
+      p_admin: partner ? false : admin,
+    });
+    setBusy(false);
+    if (error) return setError(error.message);
+    await onSaved();
+  }
+
+  const typeBtn = (value: boolean, label: string) => (
+    <button
+      type="button"
+      onClick={() => setPartner(value)}
+      className={`rounded-xl border-2 px-3 py-3 text-sm font-extrabold transition active:scale-[0.97] ${
+        partner === value ? "border-brand-yellow bg-brand-yellow/15 text-white" : "border-white/10 bg-white/5 text-gray-300"
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-4 sm:items-center" onClick={onClose}>
+      <form
+        onSubmit={save}
+        onClick={(e) => e.stopPropagation()}
+        className="hj-pop w-full max-w-md space-y-4 rounded-2xl border border-white/10 bg-brand-charcoal p-6"
+      >
+        <div className="flex items-center justify-between">
+          <h3 className="font-display text-xl font-extrabold text-white">{account ? "EDIT ACCOUNT" : "ADD ACCOUNT"}</h3>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-2xl font-bold leading-none text-gray-400 hover:text-white">
+            &times;
+          </button>
+        </div>
+        <label className="block">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">Display Name</span>
+          <input value={name} onChange={(e) => setName(e.target.value)} required className={inputCls} />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">Email</span>
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="off" className={inputCls} />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">{account ? "New Password" : "Password"}</span>
+          <input
+            type="text"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required={!account}
+            minLength={6}
+            autoComplete="new-password"
+            placeholder={account ? "Leave blank to keep it" : "At least 6 characters"}
+            className={inputCls}
+          />
+        </label>
+        <div>
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">Account Type</span>
+          <div className="grid grid-cols-2 gap-2">
+            {typeBtn(false, "TEAM")}
+            {typeBtn(true, "PARTNER")}
+          </div>
+          <p className="mt-1.5 text-xs text-gray-500">Partners only see their own deals.</p>
+        </div>
+        {!partner && (
+          <label className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
+            <span className="text-sm font-bold text-white">Admin Access</span>
+            <input type="checkbox" checked={admin} onChange={(e) => setAdmin(e.target.checked)} className="h-5 w-5 accent-[#f5c518]" />
+          </label>
+        )}
+        {error && <p className="rounded-xl bg-red-500/10 p-3 text-sm font-semibold text-red-300">{error}</p>}
+        <div className="grid grid-cols-2 gap-3">
+          <button type="submit" disabled={busy} className={btnPrimary}>
+            <CheckIcon className="h-5 w-5" /> {busy ? "SAVING..." : "SAVE"}
+          </button>
+          <button type="button" onClick={onClose} className={btnGhost}>
+            CANCEL
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }
