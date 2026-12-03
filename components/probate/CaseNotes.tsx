@@ -39,7 +39,7 @@ export function CaseNotes({
   const [busy, setBusy] = useState(false);
   const [filter, setFilter] = useState<"" | NoteKind>("");
   const [error, setError] = useState<string | null>(null);
-  const end = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const me = session.user.id;
 
   useEffect(() => {
@@ -47,8 +47,9 @@ export function CaseNotes({
     return () => clearInterval(t);
   }, [reload]);
 
+  // Keep the newest note in view inside the log (never scrolls the page).
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "end" });
+    if (box.current) box.current.scrollTop = box.current.scrollHeight;
   }, [notes.length]);
 
   async function send(e?: React.FormEvent) {
@@ -74,10 +75,10 @@ export function CaseNotes({
   let lastDay = "";
 
   return (
-    <div className="flex flex-col rounded-2xl border border-white/10 bg-brand-charcoal">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
-        <h2 className="font-display text-base font-extrabold uppercase tracking-wide text-white sm:text-lg">Case Log</h2>
-        <select value={filter} onChange={(e) => setFilter(e.target.value as "" | NoteKind)} className="rounded-lg border border-white/15 bg-white/5 px-2 py-1.5 text-xs font-bold text-white">
+    <section className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#141414]">
+      <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
+        <h2 className="font-display text-lg font-bold text-white">Case Log</h2>
+        <select value={filter} onChange={(e) => setFilter(e.target.value as "" | NoteKind)} className="rounded-lg border border-white/10 bg-transparent px-2 py-1.5 text-sm text-gray-300">
           <option value="">All</option>
           {NOTE_KINDS.map((k) => (
             <option key={k}>{k}</option>
@@ -85,8 +86,8 @@ export function CaseNotes({
         </select>
       </div>
 
-      <div className="max-h-[60dvh] min-h-[240px] space-y-3 overflow-y-auto px-4 py-4">
-        {shown.length === 0 && <p className="py-10 text-center text-sm text-gray-500">No notes yet. Log the first call below.</p>}
+      <div ref={box} className="max-h-[440px] min-h-[200px] space-y-3 overflow-y-auto px-4 py-4">
+        {shown.length === 0 && <p className="py-10 text-center text-gray-500">No notes yet. Log the first call below.</p>}
         {shown.map((n) => {
           const mine = n.created_by === me;
           const day = dayLabel(n.created_at);
@@ -94,7 +95,7 @@ export function CaseNotes({
           lastDay = day;
           return (
             <div key={n.id}>
-              {showDay && <p className="my-3 text-center text-[10px] font-bold uppercase tracking-widest text-gray-500">{day}</p>}
+              {showDay && <p className="my-3 text-center text-xs font-medium text-gray-500">{day}</p>}
               <div className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                 <div className={`group max-w-[85%] rounded-2xl px-4 py-3 ${mine ? "rounded-br-md bg-brand-yellow/15 ring-1 ring-brand-yellow/30" : "rounded-bl-md bg-white/5 ring-1 ring-white/10"}`}>
                   <p className="mb-1 flex flex-wrap items-center gap-2 text-[11px]">
@@ -107,14 +108,13 @@ export function CaseNotes({
                       </button>
                     )}
                   </p>
-                  <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-white">{n.body}</p>
+                  <p className="whitespace-pre-wrap break-words text-[17px] leading-relaxed text-white">{n.body}</p>
                 </div>
               </div>
             </div>
           );
         })}
-        <div ref={end} />
-      </div>
+              </div>
 
       <form onSubmit={send} className="border-t border-white/10 p-3">
         <div className="mb-2 flex gap-1.5 overflow-x-auto">
@@ -123,7 +123,7 @@ export function CaseNotes({
               key={k}
               type="button"
               onClick={() => setKind(k)}
-              className={`whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide transition ${kind === k ? "bg-brand-yellow text-black" : "bg-white/5 text-gray-400"}`}
+              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${kind === k ? "bg-brand-yellow text-black" : "bg-white/5 text-gray-400"}`}
             >
               {k}
             </button>
@@ -152,6 +152,6 @@ export function CaseNotes({
         </div>
         {error && <p className="mt-2 text-sm font-semibold text-red-300">{error}</p>}
       </form>
-    </div>
+    </section>
   );
 }

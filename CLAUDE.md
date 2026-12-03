@@ -347,6 +347,15 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   log). Code: `components/probate/`, `lib/probate/types.ts`, `app/hj-probate/`.
   `/probate` redirects there (next.config.js); `/HJ-probate` capital versions go through
   `middleware.ts` (exact match, no loop). DB: `supabase/probate_v1.sql`.
+  v2 (Dominic, 2026-12-03): calmer, larger type for our paralegal (less boxy, label/value
+  rows). Case page KEEPS TABS (Overview, Heirs, Dates, Files, Notes); Dominic does not want
+  the case info on one page. Overview = Upcoming Dates (next 3) + details; Estate Attorney
+  removed from view. New Case is ONE long form, every field optional (blank address saves
+  as "Address Not Added"). Plain Add Date form (no presets). Files look like a folder with
+  category divider tabs. Pop-ups use `Sheet` (portal to body) so animated parents cannot
+  trap them (that was the Add Heir bug). Notifications bell: DB triggers write
+  `probate_events` for new case / new note / status change; `probate_seen` tracks read.
+  DB: `supabase/probate_v2_notifications.sql`.
 - 2026-12-01 incident: `private.make_admin` / `make_partner` / `set_display_name` used a
   parameter named `email`, which Postgres read as the `auth.users.email` column, so they
   matched EVERY user. Running the team list made all 22 accounts admins and partners.

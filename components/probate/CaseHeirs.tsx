@@ -2,62 +2,66 @@
 
 import { useState } from "react";
 import { dealsSupabase } from "@/lib/deals/supabaseClient";
-import { CONSENT_COLORS, CONSENT_OPTIONS, type Heir } from "@/lib/probate/types";
-import { CheckIcon, PencilIcon, btnGhost, btnPrimary, inputCls } from "@/components/deals/ui";
-import { Chip, MailIcon, PhoneIcon, SectionCard, smallBtn } from "./ui";
+import { CONSENT_OPTIONS, type Heir } from "@/lib/probate/types";
+import { btnGhost, btnPrimary, inputCls } from "@/components/deals/ui";
+import { Card, Field, MailIcon, PhoneIcon, Sheet, textBtn } from "./ui";
+
+const CONSENT_TEXT: Record<string, string> = {
+  Unknown: "text-gray-400",
+  Agrees: "text-sky-300",
+  Signed: "text-green-300",
+  Objecting: "text-red-400",
+};
 
 type Draft = { name: string; relationship: string; phone: string; email: string; address: string; share: string; consent: Heir["consent"]; notes: string };
 const empty: Draft = { name: "", relationship: "", phone: "", email: "", address: "", share: "", consent: "Unknown", notes: "" };
 
-// Heirs and beneficiaries on the estate, with how they feel about the sale.
+// Heirs and beneficiaries, one line each. Tap a name to edit.
 export function CaseHeirs({ caseId, heirs, onChanged }: { caseId: string; heirs: Heir[]; onChanged: () => Promise<void> }) {
   const [editing, setEditing] = useState<Heir | "new" | null>(null);
-  const signed = heirs.filter((h) => h.consent === "Signed" || h.consent === "Agrees").length;
+  const onBoard = heirs.filter((h) => h.consent === "Signed" || h.consent === "Agrees").length;
 
   return (
-    <SectionCard
-      title={`Heirs and Beneficiaries${heirs.length ? ` (${signed}/${heirs.length} On Board)` : ""}`}
+    <Card
+      title="Heirs"
       action={
-        <button onClick={() => setEditing("new")} className={smallBtn()}>
-          + ADD HEIR
+        <button onClick={() => setEditing("new")} className={textBtn()}>
+          + Add Heir
         </button>
       }
     >
       {heirs.length === 0 ? (
-        <p className="text-sm text-gray-400">No heirs added yet.</p>
+        <p className="text-gray-500">No heirs added yet.</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {heirs.map((h) => (
-            <li key={h.id} className="relative rounded-xl border border-white/10 bg-white/5 p-4">
-              <button onClick={() => setEditing(h)} aria-label={`Edit ${h.name}`} className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-yellow text-black transition active:scale-90">
-                <PencilIcon className="h-3.5 w-3.5" />
-              </button>
-              <p className="pr-10 font-bold text-white">{h.name}</p>
-              <p className="text-sm text-gray-400">
-                {[h.relationship, h.share && `Share: ${h.share}`].filter(Boolean).join(" • ") || "Relationship not added"}
-              </p>
-              <p className="mt-2">
-                <Chip label={h.consent} cls={CONSENT_COLORS[h.consent]} />
-              </p>
-              {h.address && <p className="mt-2 text-sm text-gray-300">{h.address}</p>}
-              {h.notes && <p className="mt-2 whitespace-pre-wrap text-sm text-gray-400">{h.notes}</p>}
-              {(h.phone || h.email) && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {h.phone && (
-                    <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5 rounded-full bg-green-500/20 px-3 py-1.5 text-xs font-bold text-green-300">
-                      <PhoneIcon /> {h.phone}
-                    </a>
-                  )}
-                  {h.email && (
-                    <a href={`mailto:${h.email}`} className="inline-flex items-center gap-1.5 break-all rounded-full bg-sky-500/20 px-3 py-1.5 text-xs font-bold text-sky-300">
-                      <MailIcon /> {h.email}
-                    </a>
-                  )}
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="mb-2 text-sm text-gray-400">
+            {onBoard} of {heirs.length} on board with the sale
+          </p>
+          <ul className="divide-y divide-white/[0.06]">
+            {heirs.map((h) => (
+              <li key={h.id} className="flex items-center gap-3 py-3">
+                <button onClick={() => setEditing(h)} className="min-w-0 flex-1 text-left">
+                  <p className="truncate text-[17px] text-white">{h.name}</p>
+                  <p className="truncate text-sm text-gray-400">
+                    {[h.relationship, h.share].filter(Boolean).join(" · ")}
+                    {(h.relationship || h.share) && " · "}
+                    <span className={`font-semibold ${CONSENT_TEXT[h.consent]}`}>{h.consent}</span>
+                  </p>
+                </button>
+                {h.phone && (
+                  <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} aria-label={`Call ${h.name}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-500/15 text-green-300">
+                    <PhoneIcon />
+                  </a>
+                )}
+                {h.email && (
+                  <a href={`mailto:${h.email}`} aria-label={`Email ${h.name}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-sky-300">
+                    <MailIcon />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       {editing && (
         <HeirSheet
@@ -70,7 +74,7 @@ export function CaseHeirs({ caseId, heirs, onChanged }: { caseId: string; heirs:
           }}
         />
       )}
-    </SectionCard>
+    </Card>
   );
 }
 
@@ -98,7 +102,17 @@ function HeirSheet({ caseId, heir, onClose, onSaved }: { caseId: string; heir: H
     e.preventDefault();
     if (!d.name.trim()) return setError("Enter the heir's name.");
     setBusy(true);
-    const row = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, typeof v === "string" && v.trim() === "" && k !== "consent" ? null : typeof v === "string" ? v.trim() : v]));
+    const clean = (v: string) => (v.trim() === "" ? null : v.trim());
+    const row = {
+      name: d.name.trim(),
+      relationship: clean(d.relationship),
+      phone: clean(d.phone),
+      email: clean(d.email),
+      address: clean(d.address),
+      share: clean(d.share),
+      consent: d.consent,
+      notes: clean(d.notes),
+    };
     const res = heir ? await supabase.from("probate_heirs").update(row).eq("id", heir.id) : await supabase.from("probate_heirs").insert({ ...row, case_id: caseId });
     setBusy(false);
     if (res.error) return setError(res.error.message);
@@ -113,77 +127,55 @@ function HeirSheet({ caseId, heir, onClose, onSaved }: { caseId: string; heir: H
   }
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-4 sm:items-center" onClick={onClose}>
-      <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="hj-pop max-h-[90dvh] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl border border-white/10 bg-brand-charcoal p-6">
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-xl font-extrabold text-white">{heir ? "EDIT HEIR" : "ADD HEIR"}</h3>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-2xl font-bold leading-none text-gray-400 hover:text-white">
-            &times;
-          </button>
-        </div>
-        <L label="Name">
-          <input value={d.name} onChange={set("name")} className={inputCls} autoFocus />
-        </L>
+    <Sheet title={heir ? "Edit Heir" : "Add Heir"} onClose={onClose}>
+      <form onSubmit={save} className="space-y-4">
+        <Field label="Name">
+          <input value={d.name} onChange={set("name")} className={inputCls} />
+        </Field>
         <div className="grid grid-cols-2 gap-3">
-          <L label="Relationship">
-            <input value={d.relationship} onChange={set("relationship")} placeholder="Son, Daughter..." className={inputCls} />
-          </L>
-          <L label="Share">
+          <Field label="Relationship">
+            <input value={d.relationship} onChange={set("relationship")} placeholder="Daughter" className={inputCls} />
+          </Field>
+          <Field label="Share">
             <input value={d.share} onChange={set("share")} placeholder="25%" className={inputCls} />
-          </L>
+          </Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <L label="Phone">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label="Phone">
             <input type="tel" value={d.phone} onChange={set("phone")} className={inputCls} />
-          </L>
-          <L label="Email">
+          </Field>
+          <Field label="Email">
             <input type="email" value={d.email} onChange={set("email")} className={inputCls} />
-          </L>
+          </Field>
         </div>
-        <L label="Address">
+        <Field label="Address">
           <input value={d.address} onChange={set("address")} className={inputCls} />
-        </L>
-        <L label="On Board With the Sale?">
-          <div className="grid grid-cols-4 gap-1.5">
+        </Field>
+        <Field label="On board with the sale?">
+          <select value={d.consent} onChange={set("consent")} className={inputCls}>
             {CONSENT_OPTIONS.map((o) => (
-              <button
-                key={o}
-                type="button"
-                onClick={() => setD((p) => ({ ...p, consent: o }))}
-                className={`rounded-lg border-2 py-2 text-[11px] font-extrabold uppercase transition ${d.consent === o ? "border-brand-yellow bg-brand-yellow/15 text-white" : "border-white/10 bg-white/5 text-gray-400"}`}
-              >
-                {o}
-              </button>
+              <option key={o}>{o}</option>
             ))}
-          </div>
-        </L>
-        <L label="Notes">
+          </select>
+        </Field>
+        <Field label="Notes">
           <textarea rows={3} value={d.notes} onChange={set("notes")} className={inputCls} />
-        </L>
-        {error && <p className="rounded-xl bg-red-500/10 p-3 text-sm font-semibold text-red-300">{error}</p>}
+        </Field>
+        {error && <p className="rounded-xl bg-red-500/10 p-3 font-semibold text-red-300">{error}</p>}
         <div className="grid grid-cols-2 gap-3 pt-1">
           <button type="submit" disabled={busy} className={btnPrimary}>
-            <CheckIcon className="h-5 w-5" /> {busy ? "SAVING..." : "SAVE"}
+            {busy ? "Saving..." : "Save"}
           </button>
           <button type="button" onClick={onClose} className={btnGhost}>
-            CANCEL
+            Cancel
           </button>
         </div>
         {heir && (
-          <button type="button" onClick={remove} className="w-full pt-1 text-sm font-bold text-red-400 hover:underline">
-            REMOVE HEIR
+          <button type="button" onClick={remove} className="w-full py-2 text-sm font-semibold text-red-400 hover:underline">
+            Remove Heir
           </button>
         )}
       </form>
-    </div>
-  );
-}
-
-function L({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-400">{label}</span>
-      {children}
-    </label>
+    </Sheet>
   );
 }

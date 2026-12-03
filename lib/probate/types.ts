@@ -139,7 +139,8 @@ export type CaseFile = {
 };
 export const PROBATE_BUCKET = "probate-files";
 
-// Overview sections. Each one edits on its own.
+// Detail sections on the case page (Estate Attorney removed from view per Dominic,
+// 2026-12-03; the columns stay in the database).
 export type FieldKind = "text" | "tel" | "email" | "date" | "money" | "select" | "textarea";
 export type FieldDef = { key: CaseField; label: string; kind: FieldKind; options?: string[]; wide?: boolean };
 export const CASE_SECTIONS: { title: string; fields: FieldDef[] }[] = [
@@ -173,15 +174,6 @@ export const CASE_SECTIONS: { title: string; fields: FieldDef[] }[] = [
       { key: "seller_phone", label: "Phone", kind: "tel" },
       { key: "seller_email", label: "Email", kind: "email" },
       { key: "seller_address", label: "Mailing Address", kind: "text", wide: true },
-    ],
-  },
-  {
-    title: "Estate Attorney",
-    fields: [
-      { key: "attorney_name", label: "Attorney", kind: "text" },
-      { key: "attorney_firm", label: "Firm", kind: "text" },
-      { key: "attorney_phone", label: "Phone", kind: "tel" },
-      { key: "attorney_email", label: "Email", kind: "email" },
     ],
   },
   {

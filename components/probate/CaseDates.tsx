@@ -3,144 +3,163 @@
 import { useState } from "react";
 import { dealsSupabase } from "@/lib/deals/supabaseClient";
 import { shortDate } from "@/lib/deals/calc";
-import { DATE_KINDS, daysUntil, isoDaysFromToday, whenLabel, type CaseDate, type DateKind } from "@/lib/probate/types";
-import { CheckIcon, btnPrimary, inputCls } from "@/components/deals/ui";
-import { Chip, SectionCard } from "./ui";
+import { DATE_KINDS, daysUntil, whenLabel, type CaseDate, type DateKind } from "@/lib/probate/types";
+import { CheckIcon, btnGhost, btnPrimary, inputCls } from "@/components/deals/ui";
+import { Card, Field, Sheet, textBtn } from "./ui";
 
-// One-tap starters. Days = how far out from today, when it is a set period.
-const PRESETS: { title: string; kind: DateKind; days?: number }[] = [
-  { title: "Notice of Proposed Action Period Ends", kind: "Notice", days: 15 },
-  { title: "Court Confirmation Hearing", kind: "Hearing" },
-  { title: "Follow Up Call", kind: "Call", days: 7 },
-  { title: "Close of Escrow", kind: "Closing" },
-];
+// Overview card: the next 3 open dates, soonest first.
+export function UpcomingDates({ dates, onChanged, onSeeAll }: { dates: CaseDate[]; onChanged: () => Promise<void>; onSeeAll: () => void }) {
+  const next3 = dates.filter((d) => !d.done).slice(0, 3);
+  return (
+    <Card
+      title="Upcoming Dates"
+      action={
+        <button onClick={onSeeAll} className={textBtn("plain")}>
+          All Dates
+        </button>
+      }
+    >
+      {next3.length === 0 ? (
+        <button onClick={onSeeAll} className="text-left text-gray-500 hover:text-gray-300">
+          No dates coming up. Tap to add one.
+        </button>
+      ) : (
+        <ul className="space-y-1">
+          {next3.map((d) => (
+            <DateLine key={d.id} d={d} onChanged={onChanged} />
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
 
-const KIND_COLORS: Record<string, string> = {
-  Hearing: "bg-purple-500/20 text-purple-300",
-  Deadline: "bg-red-500/20 text-red-300",
-  Notice: "bg-orange-500/20 text-orange-300",
-  Filing: "bg-sky-500/20 text-sky-300",
-  Closing: "bg-green-500/20 text-green-300",
-  Call: "bg-teal-500/20 text-teal-300",
-  Other: "bg-gray-500/20 text-gray-300",
-};
-
+// Dates tab: a plain Add Date button, then Past Due, Upcoming and Done.
 export function CaseDates({ caseId, dates, onChanged }: { caseId: string; dates: CaseDate[]; onChanged: () => Promise<void> }) {
+  const [adding, setAdding] = useState(false);
+  const open = dates.filter((d) => !d.done);
+  const groups = [
+    { key: "late", title: "Past Due", list: open.filter((d) => daysUntil(d.due_date) < 0) },
+    { key: "upcoming", title: "Upcoming", list: open.filter((d) => daysUntil(d.due_date) >= 0) },
+    { key: "done", title: "Done", list: dates.filter((d) => d.done).reverse() },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <button onClick={() => setAdding(true)} className={`${btnPrimary} w-full sm:w-auto sm:px-8`}>
+        + Add Date
+      </button>
+      {dates.length === 0 && <Card><p className="text-gray-500">No dates yet.</p></Card>}
+      {groups.map((g) =>
+        g.list.length === 0 ? null : (
+          <Card key={g.key} title={g.key === "late" ? `Past Due (${g.list.length})` : g.title}>
+            <ul className="space-y-1">
+              {g.list.map((d) => (
+                <DateLine key={d.id} d={d} onChanged={onChanged} canDelete />
+              ))}
+            </ul>
+          </Card>
+        ),
+      )}
+      {adding && <AddDateSheet caseId={caseId} onClose={() => setAdding(false)} onChanged={onChanged} />}
+    </div>
+  );
+}
+
+function DateLine({ d, onChanged, canDelete }: { d: CaseDate; onChanged: () => Promise<void>; canDelete?: boolean }) {
   const supabase = dealsSupabase()!;
-  const [title, setTitle] = useState("");
-  const [kind, setKind] = useState<DateKind>("Deadline");
-  const [due, setDue] = useState("");
-  const [notes, setNotes] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const n = daysUntil(d.due_date);
+  const when = d.done ? "Done" : whenLabel(d.due_date);
+  const tone = d.done ? "text-gray-500" : n < 0 ? "text-red-400" : n <= 3 ? "text-brand-yellow" : "text-gray-400";
 
-  const late = dates.filter((d) => !d.done && daysUntil(d.due_date) < 0);
-  const upcoming = dates.filter((d) => !d.done && daysUntil(d.due_date) >= 0);
-  const done = dates.filter((d) => d.done).reverse();
-
-  async function add(e: React.FormEvent) {
-    e.preventDefault();
-    if (!title.trim()) return setError("Enter what the date is for.");
-    if (!due) return setError("Pick the date.");
-    setBusy(true);
-    const { error } = await supabase.from("probate_dates").insert({ case_id: caseId, title: title.trim(), kind, due_date: due, notes: notes.trim() || null });
-    setBusy(false);
-    if (error) return setError(error.message);
-    setTitle("");
-    setDue("");
-    setNotes("");
-    setError(null);
-    await onChanged();
-  }
-
-  async function toggle(d: CaseDate) {
+  async function toggle() {
     await supabase.from("probate_dates").update({ done: !d.done }).eq("id", d.id);
     await onChanged();
   }
-
-  async function remove(d: CaseDate) {
+  async function remove() {
     if (!window.confirm(`Delete "${d.title}"?`)) return;
     await supabase.from("probate_dates").delete().eq("id", d.id);
     await onChanged();
   }
 
-  const row = (d: CaseDate) => {
-    const n = daysUntil(d.due_date);
-    const tone = d.done ? "text-gray-500" : n < 0 ? "text-red-400" : n <= 3 ? "text-brand-yellow" : "text-gray-400";
-    return (
-      <li key={d.id} className={`flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3 ${d.done ? "opacity-60" : ""}`}>
-        <button
-          onClick={() => toggle(d)}
-          aria-label={d.done ? "Mark not done" : "Mark done"}
-          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 transition ${d.done ? "border-green-400 bg-green-400 text-black" : "border-white/30 hover:border-brand-yellow"}`}
-        >
-          {d.done && <CheckIcon className="h-3.5 w-3.5" />}
-        </button>
-        <div className="min-w-0 flex-1">
-          <p className={`font-bold ${d.done ? "text-gray-400 line-through" : "text-white"}`}>{d.title}</p>
-          <p className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-            <Chip label={d.kind} cls={KIND_COLORS[d.kind] ?? KIND_COLORS.Other} />
-            <span className="text-gray-400">{shortDate(d.due_date)}</span>
-            {!d.done && <span className={`font-bold uppercase tracking-wide ${tone}`}>{whenLabel(d.due_date)}</span>}
-          </p>
-          {d.notes && <p className="mt-1 whitespace-pre-wrap text-sm text-gray-400">{d.notes}</p>}
-        </div>
-        <button onClick={() => remove(d)} aria-label="Delete date" className="text-lg font-bold leading-none text-gray-500 hover:text-red-400">
+  return (
+    <li className="flex items-start gap-3 rounded-xl px-1 py-2.5">
+      <button
+        onClick={toggle}
+        aria-label={d.done ? "Mark not done" : "Mark done"}
+        className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${d.done ? "border-green-400 bg-green-400 text-black" : "border-gray-500 hover:border-brand-yellow"}`}
+      >
+        {d.done && <CheckIcon className="h-3.5 w-3.5" />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className={`text-[17px] leading-snug ${d.done ? "text-gray-500 line-through" : "text-white"}`}>{d.title}</p>
+        <p className="mt-0.5 text-sm text-gray-400">
+          {shortDate(d.due_date)} &middot; {d.kind} &middot; <span className={`font-semibold ${tone}`}>{when}</span>
+        </p>
+        {d.notes && <p className="mt-1 whitespace-pre-wrap text-sm text-gray-400">{d.notes}</p>}
+      </div>
+      {canDelete && (
+        <button onClick={remove} aria-label="Delete date" className="px-1 text-xl leading-none text-gray-600 hover:text-red-400">
           &times;
         </button>
-      </li>
-    );
-  };
+      )}
+    </li>
+  );
+}
+
+// Plain form: what it is, when, and what kind.
+function AddDateSheet({ caseId, onClose, onChanged }: { caseId: string; onClose: () => void; onChanged: () => Promise<void> }) {
+  const supabase = dealsSupabase()!;
+  const [title, setTitle] = useState("");
+  const [due, setDue] = useState("");
+  const [kind, setKind] = useState<DateKind>("Hearing");
+  const [notes, setNotes] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function add(e: React.FormEvent) {
+    e.preventDefault();
+    if (!title.trim()) return setError("Write what the date is for.");
+    if (!due) return setError("Pick the date.");
+    setBusy(true);
+    const { error } = await supabase.from("probate_dates").insert({ case_id: caseId, title: title.trim(), kind, due_date: due, notes: notes.trim() || null });
+    setBusy(false);
+    if (error) return setError(error.message);
+    await onChanged();
+    onClose();
+  }
 
   return (
-    <div className="space-y-4">
-      <SectionCard title="Add a Date">
-        <div className="mb-3 flex flex-wrap gap-2">
-          {PRESETS.map((p) => (
-            <button
-              key={p.title}
-              type="button"
-              onClick={() => {
-                setTitle(p.title);
-                setKind(p.kind);
-                if (p.days != null) setDue(isoDaysFromToday(p.days));
-              }}
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-gray-200 transition active:scale-95 hover:border-brand-yellow"
-            >
-              + {p.title}
-              {p.days != null && <span className="text-gray-500"> ({p.days} Days)</span>}
-            </button>
-          ))}
+    <Sheet title="Add a Date" onClose={onClose}>
+      <form onSubmit={add} className="space-y-4">
+        <Field label="What is it?">
+          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Confirmation hearing" className={inputCls} />
+        </Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Date">
+            <input type="date" value={due} onChange={(e) => setDue(e.target.value)} className={inputCls} />
+          </Field>
+          <Field label="Type">
+            <select value={kind} onChange={(e) => setKind(e.target.value as DateKind)} className={inputCls}>
+              {DATE_KINDS.map((k) => (
+                <option key={k}>{k}</option>
+              ))}
+            </select>
+          </Field>
         </div>
-        <form onSubmit={add} className="grid gap-3 sm:grid-cols-[1fr_150px_170px]">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="WHAT IS IT FOR?" className={inputCls} />
-          <select value={kind} onChange={(e) => setKind(e.target.value as DateKind)} className={inputCls}>
-            {DATE_KINDS.map((k) => (
-              <option key={k}>{k}</option>
-            ))}
-          </select>
-          <input type="date" value={due} onChange={(e) => setDue(e.target.value)} className={inputCls} />
-          <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Notes (optional)" className={`${inputCls} sm:col-span-2`} />
+        <Field label="Notes (optional)">
+          <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className={inputCls} />
+        </Field>
+        {error && <p className="rounded-xl bg-red-500/10 p-3 font-semibold text-red-300">{error}</p>}
+        <div className="grid grid-cols-2 gap-3 pt-1">
           <button type="submit" disabled={busy} className={btnPrimary}>
-            {busy ? "ADDING..." : "+ ADD DATE"}
+            {busy ? "Adding..." : "Add Date"}
           </button>
-        </form>
-        {error && <p className="mt-3 rounded-xl bg-red-500/10 p-3 text-sm font-semibold text-red-300">{error}</p>}
-      </SectionCard>
-
-      {late.length > 0 && (
-        <SectionCard title={`Past Due (${late.length})`}>
-          <ul className="space-y-2">{late.map(row)}</ul>
-        </SectionCard>
-      )}
-      <SectionCard title="Upcoming">
-        {upcoming.length === 0 ? <p className="text-sm text-gray-400">Nothing coming up.</p> : <ul className="space-y-2">{upcoming.map(row)}</ul>}
-      </SectionCard>
-      {done.length > 0 && (
-        <SectionCard title={`Done (${done.length})`}>
-          <ul className="space-y-2">{done.map(row)}</ul>
-        </SectionCard>
-      )}
-    </div>
+          <button type="button" onClick={onClose} className={btnGhost}>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </Sheet>
   );
 }
