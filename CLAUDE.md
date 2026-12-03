@@ -337,6 +337,16 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   Finders Fees" headline (open deals only, no extra subtext), one color per status
   (`STATUS_COLORS` in `components/deals/ui.tsx`), slide/count-up/confetti motion
   (keyframes at the end of `app/globals.css`). Keep new screens in this style.
+- /hj-probate (Dominic, 2026-12-03): probate case suite for Dominic, Abel, Ciara and
+  Stephanie (paralegal), same login and dark look as /deals. Access = `public.probate_members`
+  (DB-enforced on every table and the `probate-files` bucket); turn on with the Probate
+  Access switch in /admin or `select private.make_probate_member('email');`. Cases with 9
+  statuses, Overview sections (Property, Estate and Court, Seller / Personal Rep, Estate
+  Attorney, Contract and Escrow, Summary), Heirs (consent tracking), Dates (presets, past
+  due / upcoming / done), Files (PDFs/scans up to 50 MB, categories), Notes (chat-style case
+  log). Code: `components/probate/`, `lib/probate/types.ts`, `app/hj-probate/`.
+  `/probate` redirects there (next.config.js); `/HJ-probate` capital versions go through
+  `middleware.ts` (exact match, no loop). DB: `supabase/probate_v1.sql`.
 - 2026-12-01 incident: `private.make_admin` / `make_partner` / `set_display_name` used a
   parameter named `email`, which Postgres read as the `auth.users.email` column, so they
   matched EVERY user. Running the team list made all 22 accounts admins and partners.

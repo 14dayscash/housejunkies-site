@@ -68,6 +68,7 @@ function AdminDashboard() {
   const [deals, setDeals] = useState<Deal[]>([]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [partnerIds, setPartnerIds] = useState<Set<string>>(new Set());
+  const [probateIds, setProbateIds] = useState<Set<string>>(new Set());
   const [editing, setEditing] = useState<Account | "new" | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -78,15 +79,17 @@ function AdminDashboard() {
   const [covers, setCovers] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
-    const [d, a, p] = await Promise.all([
+    const [d, a, p, pr] = await Promise.all([
       supabase.from("deals").select("*").order("created_at", { ascending: false }),
       supabase.rpc("admin_users"),
       supabase.rpc("admin_partner_ids"),
+      supabase.rpc("admin_probate_ids"),
     ]);
     setError(d.error?.message ?? a.error?.message ?? null);
     if (!d.error) setDeals((d.data ?? []) as Deal[]);
     if (!a.error) setAccounts((a.data ?? []) as Account[]);
     if (!p.error) setPartnerIds(new Set((p.data ?? []) as string[]));
+    if (!pr.error) setProbateIds(new Set((pr.data ?? []) as string[]));
     setLoading(false);
   }, [supabase]);
 
@@ -153,6 +156,7 @@ function AdminDashboard() {
         <AccountEditor
           account={editing === "new" ? null : editing}
           isPartner={editing !== "new" && partnerIds.has(editing.id)}
+          isProbate={editing !== "new" && probateIds.has(editing.id)}
           onClose={() => setEditing(null)}
           onSaved={async () => {
             setEditing(null);
@@ -205,10 +209,11 @@ function AdminDashboard() {
               >
                 <p className="font-bold text-white">{a.display_name}</p>
                 <p className="break-all text-sm text-gray-400">{a.email}</p>
-                {(a.is_admin || partnerIds.has(a.id)) && (
+                {(a.is_admin || partnerIds.has(a.id) || probateIds.has(a.id)) && (
                   <p className="mt-2 flex gap-2">
                     {a.is_admin && <span className="rounded-full bg-brand-yellow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black">Admin</span>}
                     {partnerIds.has(a.id) && <span className="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-300">Partner</span>}
+                    {probateIds.has(a.id) && <span className="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-purple-300">Probate</span>}
                   </p>
                 )}
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
@@ -338,11 +343,13 @@ function AdminDealCard({ deal, owner, cover, onOpen }: { deal: Deal; owner: stri
 function AccountEditor({
   account,
   isPartner,
+  isProbate,
   onClose,
   onSaved,
 }: {
   account: Account | null;
   isPartner: boolean;
+  isProbate: boolean;
   onClose: () => void;
   onSaved: () => Promise<void>;
 }) {
@@ -352,6 +359,7 @@ function AccountEditor({
   const [password, setPassword] = useState("");
   const [partner, setPartner] = useState(isPartner);
   const [admin, setAdmin] = useState(account?.is_admin ?? false);
+  const [probate, setProbate] = useState(isProbate);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [myId, setMyId] = useState<string | null>(null);
@@ -378,7 +386,7 @@ function AccountEditor({
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const { error } = await supabase.rpc("admin_save_user", {
+    const { data: savedId, error } = await supabase.rpc("admin_save_user", {
       p_id: account?.id ?? null,
       p_name: name,
       p_email: email,
@@ -386,8 +394,20 @@ function AccountEditor({
       p_partner: partner,
       p_admin: partner ? false : admin,
     });
+    if (error) {
+      setBusy(false);
+      return setError(error.message);
+    }
+    // Probate suite access (partners never get it).
+    const wantProbate = partner ? false : probate;
+    if (wantProbate !== isProbate || !account) {
+      const pr = await supabase.rpc("admin_set_probate", { p_id: savedId as string, p_on: wantProbate });
+      if (pr.error) {
+        setBusy(false);
+        return setError(pr.error.message);
+      }
+    }
     setBusy(false);
-    if (error) return setError(error.message);
     await onSaved();
   }
 
@@ -449,6 +469,14 @@ function AccountEditor({
           <label className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
             <span className="text-sm font-bold text-white">Admin Access</span>
             <input type="checkbox" checked={admin} onChange={(e) => setAdmin(e.target.checked)} className="h-5 w-5 accent-[#f5c518]" />
+          </label>
+        )}
+        {!partner && (
+          <label className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3">
+            <span className="text-sm font-bold text-white">
+              Probate Access <span className="block text-xs font-normal text-gray-500">Can use /hj-probate</span>
+            </span>
+            <input type="checkbox" checked={probate} onChange={(e) => setProbate(e.target.checked)} className="h-5 w-5 accent-[#f5c518]" />
           </label>
         )}
         {error && <p className="rounded-xl bg-red-500/10 p-3 text-sm font-semibold text-red-300">{error}</p>}

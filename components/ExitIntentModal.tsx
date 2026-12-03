@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { isInternalPath } from "./HideOnInternal";
 import { LeadForm } from "./LeadForm";
 
 // Fires once per browser session when the cursor leaves toward the top of the
@@ -13,7 +14,7 @@ export function ExitIntentModal() {
   const [show, setShow] = useState(false);
   // Never on the internal team tool.
   const path = usePathname() ?? "";
-  const internal = path.startsWith("/deals") || path.startsWith("/admin");
+  const internal = isInternalPath(path);
 
   useEffect(() => {
     if (internal) return;
