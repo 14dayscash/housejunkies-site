@@ -25,7 +25,7 @@ guardrails every page follows since the Nov 2026 revamp.
 - **Office:** 801 W Main Street, Visalia, CA 93291. Phone (559) 368-8956.
 - **Audience:** Central Valley homeowners who need to sell (probate, foreclosure,
   inherited, tenants, damage, code violations, as-is). Secondary: buyers of our
-  properties (`/buy`), agents and partners (`/partners/agents`), construction clients.
+  properties (`/buy`), agents and partners (`/partner`), construction clients.
 - **Sister site:** dominicmcclelland.com (Dominic's personal blog and lead farm,
   separate repo). Its posts are summarized in `lib/blogPosts.ts`.
 
@@ -223,6 +223,10 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 
 ## 9. Recent decisions (newest first, keep this updated)
 
+- 2026-12-04: Partner page moved to `/partner` (`app/partner/page.tsx`, self-canonical,
+  sitemap). Header Partner button, footer, contact, llms.txt, site map diagram and blog
+  link all point there. `/partners` and the old `/partners/agents` 308-redirect to
+  `/partner` (next.config.js).
 - 2026-11-24 (v2): /deals rebuilt per Dominic. Header has the HJ logo. Order: Add New
   Deal, search, stats. Statuses: New Lead, Contacted, Offer Sent, Contract Signed, Escrow
   Opened, Closed. Privacy: RLS shows full rows only to the owner (`created_by`); everyone

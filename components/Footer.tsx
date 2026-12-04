@@ -71,7 +71,7 @@ export function Footer() {
               <li><Link href="/how-we-calculate-your-offer" className="hover:text-brand-yellow">How We Calculate Your Offer</Link></li>
               <li><Link href="/compare" className="hover:text-brand-yellow">Cash Offer vs. Listing</Link></li>
               <li><Link href="/faq" className="hover:text-brand-yellow">FAQ</Link></li>
-              <li><Link href="/partners/agents" className="hover:text-brand-yellow">Partner With Us</Link></li>
+              <li><Link href="/partner" className="hover:text-brand-yellow">Partner With Us</Link></li>
               <li><Link href="/buy" className="hover:text-brand-yellow">Property for Sale</Link></li>
               <li><Link href="/construction" className="hover:text-brand-yellow">Construction &amp; Remodeling</Link></li>
               <li><Link href="/contact" className="hover:text-brand-yellow">Contact</Link></li>

@@ -164,7 +164,7 @@ export default function ContactPage() {
               <div className={cardCls}>
                 <h3 className="font-bold text-brand-black">Partnering, Referring a Deal, or Lending</h3>
                 <p className="mt-1 text-sm leading-relaxed text-gray-600">
-                  See the five ways to <Link href="/partners/agents" className={linkCls}>partner with us</Link>.
+                  See the five ways to <Link href="/partner" className={linkCls}>partner with us</Link>.
                 </p>
               </div>
             </div>

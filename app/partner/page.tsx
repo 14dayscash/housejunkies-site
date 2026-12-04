@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: `Partner With Us`,
   description: "Five ways to partner with House Junkies and Ulloa Investment Group, from a $2,000 deal referral to funding flips as a private lender.",
-  alternates: { canonical: "/partners/agents" },
+  alternates: { canonical: "/partner" },
 };
 
 export default function PartnersPage() {

@@ -51,7 +51,7 @@ export function Header({
             ["/reviews", "Reviews"],
             ["/projects", "Projects"],
             ["/blog", "Blog"],
-            ["/partners/agents", "Partner"],
+            ["/partner", "Partner"],
             ["/contact", "Contact"],
           ].map(([href, label]) => (
             <Link
@@ -95,7 +95,7 @@ export function Header({
             <Link href="/reviews" onClick={() => setMobileOpen(false)} className="rounded-md py-1.5">Reviews</Link>
             <Link href="/contact" onClick={() => setMobileOpen(false)} className="rounded-md py-1.5">Contact</Link>
             <Link href="/projects" onClick={() => setMobileOpen(false)} className="rounded-md py-1.5">Projects</Link>
-            <Link href="/partners/agents" onClick={() => setMobileOpen(false)} className="rounded-md py-1.5">Partner</Link>
+            <Link href="/partner" onClick={() => setMobileOpen(false)} className="rounded-md py-1.5">Partner</Link>
             <Link href="/blog" onClick={() => setMobileOpen(false)} className="rounded-md py-1.5">Blog</Link>
             <Link href="/buy" onClick={() => setMobileOpen(false)} className="rounded-md py-1.5">For Sale</Link>
           </div>
