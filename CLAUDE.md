@@ -230,7 +230,14 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   guide links its Visalia combo with a descriptive anchor. Shared text (scripts/
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
-  the shared bulk. Next step waits on Dominic (D3: trim that block, or hand-write more).
+  the shared bulk.
+- 2026-12-07 SEO audit Task 2 (second pass, Dominic chose D3 "trim"): each combo's statewide
+  explanation paragraphs were cut to the local facts plus short links to the full guide, and
+  11 generic FAQs that repeated on every city were dropped (the guides keep them). Shared
+  text now: core 61.0%, whole body 73.4%, core without the sitewide offer form 58.8%
+  (baseline 73.7% / 81.5%). Still above the 40% target. What is left in common is the
+  page frame (process steps, checklist, sibling links, reviews). Getting under 40% needs
+  hand-written copy per page; Visalia first if Dominic wants it.
 - 2026-12-07 SEO audit Task 1 (health check, `scripts/seo-health.mjs` on a mocked build):
   /we-buy-houses/selma, /wasco and the /we-buy-houses hub plus all 90 combo pages build,
   self-canonical, no noindex, in the sitemap. Combo pages get 7 to 22 internal links

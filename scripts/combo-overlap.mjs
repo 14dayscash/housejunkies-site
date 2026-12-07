@@ -6,6 +6,8 @@
 //   body: everything inside <main> (includes the sitewide review slider and
 //         cash-vs-listing block that every page on the site carries)
 //   core: only the city + situation part (hero through the FAQ)
+//   content: core without the sidebar offer form (the same form every page on
+//            the site carries, like the menu and footer)
 // Usage: build with the mocks from CLAUDE.md, then node scripts/combo-overlap.mjs
 import { readFileSync, readdirSync, statSync } from "fs";
 
@@ -39,7 +41,15 @@ for (const city of readdirSync(dir)) {
     // core = from the top of main through the FAQ section, before "Other Situations".
     const cut = main.search(/Other Situations We Buy In/);
     const core = cut > 0 ? main.slice(0, cut) : main;
-    pages.push({ url: `/we-buy-houses/${city}/${f.replace(".html", "")}`, body: shingles(text(main)), core: shingles(text(core)) });
+    const content = core
+      .replace(/<div class="lg:sticky lg:top-24">[\s\S]*?<\/form><\/div><\/div>/, " ")
+      .replace(/<form[\s\S]*?<\/form>/g, " ");
+    pages.push({
+      url: `/we-buy-houses/${city}/${f.replace(".html", "")}`,
+      body: shingles(text(main)),
+      core: shingles(text(core)),
+      content: shingles(text(content)),
+    });
   }
 }
 
@@ -64,3 +74,4 @@ function report(key) {
 }
 report("body");
 report("core");
+report("content");
