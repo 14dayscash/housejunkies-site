@@ -47,6 +47,7 @@ export const teamProfiles: TeamProfile[] = [
   },
   {
     slug: "dominic-mcclelland",
+    sameAs: ["https://www.linkedin.com/in/dominicmcclelland", "https://www.dominicmcclelland.com/"],
     name: site.people.ops.name,
     title: site.people.ops.title,
     photo: "/images/team/dominic.png",

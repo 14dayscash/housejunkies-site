@@ -311,7 +311,7 @@ export function SituationGrid({
     <section className="relative isolate overflow-hidden bg-black text-white">
       <img
         src="https://images.unsplash.com/photo-1758304480344-f8d0de5f4f25?fm=jpg&q=70&w=1920&auto=format&fit=crop"
-        alt=""
+        alt="Aerial view of a tree-lined suburban neighborhood with a park and hills in the distance"
         loading="lazy"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ReviewsSection, SectionHeader, cardCls, linkCls } from "@/components/sections/Shared";
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/seoTitle";
 import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/lib/site";
@@ -40,9 +41,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const price = headlinePrice(p);
   const verb =
     p.status === "For Sale" ? "For Sale" : p.status === "Sold" ? "Sold" : p.status === "Rented" ? "Rented" : "Purchased";
-  const title = `${p.street}, ${p.city} CA | ${p.type} ${verb}`;
+  const shortType = p.type === "Single Family Home" ? "Home" : p.type === "Multi Family Property" ? "Multi Family" : p.type;
+  const full = `${p.street}, ${p.city} CA | ${shortType} ${verb}`;
+  const title = full.length <= 60 ? full : `${p.street}, ${p.city} CA | ${verb}`;
   return {
-    title,
+    title: pageTitle(title),
     description: `${p.street}, ${p.city}, CA ${p.zip}: ${num(p.sqft)} sq ft ${p.type.toLowerCase()} on ${acresLabel(
       p.lotSqft,
     )}. ${price.label} ${money(price.value)}.${secondaryPrice(p) ? ` ${secondaryPrice(p)}.` : ""} Photos, numbers, and map from House Junkies.`,

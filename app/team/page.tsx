@@ -6,7 +6,7 @@ import { teamProfiles, shortBio } from "@/lib/teamProfiles";
 import { PageHero, ReviewsSection, linkCls } from "@/components/sections/Shared";
 
 export const metadata: Metadata = {
-  title: `Our Team | Meet the People Behind House Junkies`,
+  title: { absolute: "Meet the House Junkies Team in Visalia, CA" },
   description: `Meet the people behind ${site.name}: Abel Ulloa, Dominic McClelland, Jenny Madrid, and Omar Ayon.`,
   alternates: { canonical: "/team" },
 };

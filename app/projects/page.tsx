@@ -19,7 +19,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 const stats = portfolioStats(properties);
 
 export const metadata: Metadata = {
-  title: `Projects: ${stats.count} Recent Purchases Broken Down, Tulare County`,
+  title: `${stats.count} Recent Home Purchases in Tulare County`,
   description: `House Junkies has bought ${site.stats.homesBought} homes. Here are ${stats.count} of our most recent purchases with photos, square footage, lot size, purchase price, and estimated value across ${stats.cityCount} Tulare County cities.`,
   alternates: { canonical: "/projects" },
 };

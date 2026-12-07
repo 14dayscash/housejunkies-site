@@ -5,7 +5,7 @@ import { RichText } from "@/components/RichText";
 import { PageHero, FaqList, CompareMini, ReviewsSection } from "@/components/sections/Shared";
 
 export const metadata: Metadata = {
-  title: `House Junkies Frequently Asked Questions`,
+  title: { absolute: "House Junkies Frequently Asked Questions" },
   description: "Answers to the most common questions about selling your house for cash to House Junkies, from how fast we close to what happens with probate, liens, tenants, and repairs.",
   alternates: { canonical: "/faq" },
 };

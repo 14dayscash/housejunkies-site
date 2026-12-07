@@ -3,7 +3,7 @@ import type { HouseJunkiesPost } from "../houseJunkiesPosts";
 export const post: HouseJunkiesPost = {
   "slug": "sell-inherited-house-before-probate-california",
   "title": "Can You Sell an Inherited House Before Probate Is Finished? A Visalia and Tulare County Guide",
-  "metaTitle": "Sell an Inherited House Before Probate Is Finished in Visalia, CA",
+  "metaTitle": "Sell an Inherited House Before Probate Ends",
   "date": "November 6, 2026",
   "updated": "December 7, 2026",
   "category": "Probate and Inherited Property",

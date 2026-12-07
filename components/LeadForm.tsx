@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AddressInput } from "./AddressInput";
+import { getAttribution } from "@/lib/attribution";
 import { notifyWeb3Forms } from "@/lib/web3forms";
 
 // Same shape everywhere on the site: First Name, Last Name, Phone, Email,
@@ -38,6 +39,7 @@ export function LeadForm({
       email: form.get("email"),
       property_address: form.get("property_address"),
       source_page: sourcePage,
+      ...getAttribution(),
     };
     try {
       const res = await fetch("/api/lead", {

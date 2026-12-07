@@ -881,7 +881,7 @@ export const cities: CityData[] = [
     zipCodes: ["93940", "93943"],
     neighborhoods: ["Downtown Monterey"],
     population: "30,218",
-    description: "We buy houses fast for cash in Monterey, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in the city of Monterey, CA, in 93940 and 93943. Any condition, no repairs, no commissions, and a written offer within 24 hours.",
     marketNote: "Monterey is a coastal city on Monterey Bay, a very different housing market from the Valley cities House Junkies more typically serves inland.",
     quickFacts: [
       "Monterey sits directly on Monterey Bay, home to the Monterey Bay Aquarium and historic Cannery Row.",
@@ -1171,7 +1171,7 @@ export const cities: CityData[] = [
     zipCodes: ["93901", "93905", "93906"],
     neighborhoods: ["Downtown Salinas", "Alisal"],
     population: "163,542",
-    description: "We buy houses fast for cash in Salinas, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Salinas, CA, the county seat, in 93901, 93905 and 93906. Any condition, no repairs, no commissions, and a written offer within 24 hours.",
     marketNote: "Salinas is the largest city in Monterey County and the county seat, known as the \"Salad Bowl of the World\" for its produce industry.",
     quickFacts: [
       "Salinas is the county seat and largest city in Monterey County.",
@@ -1188,7 +1188,7 @@ export const cities: CityData[] = [
     zipCodes: ["93921", "93923"],
     neighborhoods: ["Downtown Carmel"],
     population: "3,220",
-    description: "We buy houses fast for cash in Carmel-by-the-Sea, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Carmel-by-the-Sea, CA, in 93921 and 93923. Older homes, inherited homes, any condition, no repairs, no fees.",
     marketNote: "Carmel-by-the-Sea is one of the smallest and most expensive housing markets House Junkies' service area touches, a famous coastal village known for its cottages and art galleries.",
     quickFacts: [
       "Carmel-by-the-Sea is a small, incorporated coastal city known for its cottage-style architecture and art galleries.",
@@ -1205,7 +1205,7 @@ export const cities: CityData[] = [
     zipCodes: ["93955"],
     neighborhoods: ["Downtown Seaside"],
     population: "32,366",
-    description: "We buy houses fast for cash in Seaside, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Seaside, CA, in 93955, where about two out of three homes are rented. Rentals, inherited homes, any condition, no fees.",
     marketNote: "Seaside is the most populous city on the Monterey Peninsula, historically tied to the former Fort Ord military base.",
     quickFacts: [
       "Seaside sits on the Monterey Peninsula, adjacent to the city of Monterey.",
@@ -1222,7 +1222,7 @@ export const cities: CityData[] = [
     zipCodes: ["93933"],
     neighborhoods: ["Downtown Marina"],
     population: "22,359",
-    description: "We buy houses fast for cash in Marina, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Marina, CA, in 93933, where more than half of homes are rented. Rentals, inherited homes, any condition, no fees.",
     marketNote: "Marina sits on the north end of the Monterey Peninsula, with newer housing stock than many of its coastal neighbors.",
     quickFacts: [
       "Marina sits at the northern end of Monterey Bay, along Highway 1.",

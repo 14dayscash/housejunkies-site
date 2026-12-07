@@ -214,12 +214,19 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 
 ## 8. Measurement
 
-- Search Console baseline (Sept 18 to Oct 13, 2026): 961 impressions, 25 clicks,
-  2.6% CTR. Brand queries fine ("house junkies inc" about #2). No non-brand clicks yet.
-- Re-pull on **Oct 29** and **Nov 12**. Watch: the 4 situation pages
-  (code-violations, vacant, foreclosure, fire-damage), the Visalia page, the
-  "abel ulloa" query, the 90 combo pages, and the homepage title test (started Oct 8).
-  Judge by impressions trend, not average position.
+- **Current baseline (SEO audit, Nov 7 to Dec 4, 2026, United States only): 32 clicks,
+  2,569 impressions.** Always filter Country = United States: 14 of 46 clicks in that
+  window came from Ghana at position 1.0, which is noise. Weekly impressions roughly
+  doubled the week of Nov 14 (806, 785, 880 vs 240 to 392 before). The homepage carries
+  the site (34 of 48 page clicks, #6.2).
+- Old baseline (Sept 18 to Oct 13, 2026, all countries): 961 impressions, 25 clicks.
+- **Next pulls: Dec 20 and Jan 3, filtered to the US.** Watch: the 12 Task 3 town pages
+  (Porterville, Reedley, Kingsburg, Dinuba, Springville, Sanger, Livingston, Chowchilla,
+  Lemoore, Corcoran, Merced, Madera), the Visalia and Fresno pages, the code violations
+  page (new title), the 90 combo pages (do any show up yet?), the probate blog post, and
+  the guide titles changed in Task 7. Judge by impressions trend, not average position.
+- Leads: since Dec 7 every lead saves its landing page, referrer and UTM tags (Task 9), so
+  the next audit can count sellers per page, not just clicks.
 
 ## 9. Recent decisions (newest first, keep this updated)
 
@@ -231,6 +238,30 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 SEO audit Task 9: every lead and contact message now saves the visitor's first
+  landing page, outside referrer, and utm_source / utm_medium / utm_campaign
+  (`lib/attribution.ts`, captured once per browser by `AttributionTracker` in the layout;
+  LeadForm and ContactForm send it to the API routes and the Web3Forms email). HeroOfferForm
+  hands off to /get-offer, whose LeadForm carries it. DB: `supabase/leads_attribution.sql`
+  (nullable columns on leads and contact_messages, applied 2026-12-07). Lead count: the
+  current Supabase project (live since 2026-11-24) has 0 leads and 0 contact messages, and
+  the old project's data is not reachable, so there are no weekly counts since Sept 18.
+- 2026-12-07 SEO audit Task 8: Organization `sameAs` in `lib/site.ts` is exactly the 9 audit
+  URLs (BBB, LinkedIn company, YouTube, Instagram, Facebook, Medium, PRLog, F6S, startupa.ge).
+  `parentOrganization` (Ulloa Investment Group) carries `sameAs` to its SFR Analytics page.
+  Dominic's Person `sameAs`: LinkedIn and dominicmcclelland.com. `companySentence` in
+  site.ts (801 W Main St, Ulloa Investment Group, BBB A+, 350+ homes since 2019) is the
+  first line under the llms.txt heading and opens the /about hero paragraph.
+- 2026-12-07 SEO audit Task 7: homepage hero is one <picture> (`HeroBackground` in
+  app/page.tsx) so phones skip the desktop photo; same look. The 13 images with no alt were
+  the stock aerial photo behind the Situations grid (alt now describes it). Every title is 60
+  characters or less with the brand, and none repeat it: use `pageTitle()` / `weBuyTitle()`
+  from `lib/seoTitle.ts` in new metadata. Situation guide titles are now general
+  (California, or Visalia only where no Visalia combo exists: vacant, water damage, hoarder)
+  so they do not share a title with the Visalia combo pages. Old titles are in the commit.
+  Monterey, Carmel, Marina, Seaside, Salinas got their own hero lines (D1: we buy there).
+  The homepage title is the same as /we-buy-houses/visalia ("We Buy Houses in Visalia, CA |
+  Cash Offer in 24 Hours"); left alone per D2, options given to Dominic.
 - 2026-12-07 SEO audit Task 5 (page): /sell-your-house/code-violations retitled to "Sell a
   House With Code Violations in California" (`metaTitleAbsolute`, no brand, 47 characters).
   Old title: "Code Violations in Visalia? Sell Your House As-Is for Cash". 5 question FAQs added
@@ -444,12 +475,29 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 - City pages: every city now has a Census data section and, for 29 of them, "about"
   history lines. Still to do: "about" lines for the other 25 cities, unique hero
   descriptions (47 of 63 still share one; the 12 Task 3 towns are done), and real purchases once Dominic adds them.
-- Request indexing in Search Console for the top pages, and click "Validate fix" on
-  the 11 duplicate pages after the next deploy. Re-pull Search Console Oct 29, Nov 12.
+- Request indexing in Search Console for the pages changed in the Dec 2026 audit (Visalia,
+  Fresno, the 12 Task 3 towns, code violations, the Visalia combos).
 - Next waves under the new strategy: city + situation pages for all 63 cities,
   keyword variants, ZIP and neighborhood pages, then the big blog batch.
 - Internal link block (links to the pages Google has not crawled yet) on the homepage
   and footer. Explained to Dominic, waiting on his yes.
+- SEO audit Dec 2026, waiting on Dominic:
+  - Blog drafts on `blog-drafts` (not live): code violations, water damage and mold,
+    hoarder house, probate timeline, plus the older probate cost draft. Each goes live only
+    on his "post". The timeline post links the probate cost post, so post both together.
+  - Update to the live probate post (2 question FAQs + guide links) is on `blog-drafts`,
+    waiting for "push".
+  - D2 homepage title: 2 options given, he picks. The homepage title currently matches the
+    Visalia page title exactly.
+  - Combo pages are still about 61% shared text vs the 40% target. Next step is hand-written
+    copy per page, Visalia first, if he wants it.
+  - The disclosure form (TDS, Civil Code 1102.6) item wording used on the code violations
+    page FAQ and draft could not be fetched to recheck (sites blocked); confirm before posting.
+  - 0 leads and 0 contact messages in the current Supabase project since Nov 24. Submit one
+    test lead on the live site and check it lands in `leads` (if not, check the Vercel
+    SUPABASE_SERVICE_ROLE_KEY matches project eivcvkobsaamefnsqyfc).
+  - Off-site work from the audit (backlinks, Clever / HomeLight listings, spam link
+    disavow, reviews) is his, not code.
 - Blog content push (Dominic plans a big batch). Review push on the Google
   Business Profile. Listing-site and directory mentions.
 - Better property photos to replace some current ones (921 S Cottage St first).

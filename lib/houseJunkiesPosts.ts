@@ -47,6 +47,7 @@ const originalPosts: HouseJunkiesPost[] = [
   {
     slug: "16-recent-purchases-tulare-county",
     title: "A Snapshot of What We Have Been Buying: 16 Tulare County Houses and What We Paid",
+    metaTitle: "What We Paid for 16 Tulare County Houses",
     date: "October 14, 2026",
     category: "Company News",
     author: "Dominic McClelland",

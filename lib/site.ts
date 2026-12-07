@@ -126,11 +126,21 @@ export const site = {
     { label: "Tulare", street: "151 North N Street", city: "Tulare", region: "CA", postalCode: "93274" },
   ],
 
+  // Organization sameAs (SEO audit Task 8, Dec 2026). Exactly these, no m. subdomains.
   sameAs: [
-    "https://www.facebook.com/housejunkiesinc/",
-    "https://www.instagram.com/housejunkies.inc/",
+    "https://www.bbb.org/us/ca/visalia/profile/real-estate-investing/house-junkies-inc-1126-850058147",
+    "https://www.linkedin.com/company/housejunkiesinc/",
     "https://www.youtube.com/@HouseJunkiesYT",
-    // TODO: add company LinkedIn page once created
-    // TODO: add BBB profile link once website field is fixed
+    "https://www.instagram.com/housejunkies.inc/",
+    "https://www.facebook.com/housejunkiesinc/",
+    "https://medium.com/@housejunkiesinc",
+    "https://pressroom.prlog.org/housejunkiesinc",
+    "https://www.f6s.com/housejunkiesinc",
+    "https://startupa.ge/housejunkiesinc",
   ],
+  parentOrganizationSameAs: ["https://sfranalytics.com/investors/ca/visalia-ca/ulloa-investment-group-llc-ca"],
 } as const;
+
+// One plain sentence about the company, built from the facts above. Used at the
+// top of llms.txt and in the first paragraph of /about.
+export const companySentence = `House Junkies Inc. is a cash home buyer at 801 W Main St, ${site.address.city}, ${site.address.region}, part of ${site.parentOrganization}, BBB Accredited with an ${site.stats.bbbRating} rating, and has bought ${site.stats.homesBought} homes since ${site.foundingYear}.`;
