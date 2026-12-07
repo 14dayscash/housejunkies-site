@@ -33,7 +33,7 @@ const tree: TreeNode[] = [
   { label: "How It Works", href: "/how-it-works" },
   { label: "How We Calculate Your Offer", href: "/how-we-calculate-your-offer" },
   { label: "Cash Offer vs. Listing", href: "/compare" },
-  { label: "Partner With Us", href: "/partners/agents" },
+  { label: "Partner With Us", href: "/partner" },
   { label: "Contact", href: "/contact" },
   {
     label: "We Buy Houses",

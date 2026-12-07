@@ -5,8 +5,8 @@ Claude session that works on this site. When you finish a meaningful change,
 update the "Recent decisions" and "Open items" sections at the bottom so the
 next session knows.
 
-If this file and PRODUCT.md disagree, this file wins. PRODUCT.md is older and
-some of it is out of date (it says 10 city pages).
+Read `claude/SITE_PROFILE.md` (in the project) for the look, voice and SEO
+guardrails every page follows since the Nov 2026 revamp.
 
 ---
 
@@ -25,7 +25,7 @@ some of it is out of date (it says 10 city pages).
 - **Office:** 801 W Main Street, Visalia, CA 93291. Phone (559) 368-8956.
 - **Audience:** Central Valley homeowners who need to sell (probate, foreclosure,
   inherited, tenants, damage, code violations, as-is). Secondary: buyers of our
-  properties (`/buy`), agents and partners (`/partners/agents`), construction clients.
+  properties (`/buy`), agents and partners (`/partner`), construction clients.
 - **Sister site:** dominicmcclelland.com (Dominic's personal blog and lead farm,
   separate repo). Its posts are summarized in `lib/blogPosts.ts`.
 
@@ -36,9 +36,10 @@ some of it is out of date (it says 10 city pages).
 - Repo: github.com/14dayscash/housejunkies-site. **A push to `main` is a production
   deploy.** There is no staging. Vercel keeps the old site live if a build fails.
 - Before pushing: `git pull --rebase` first (Dominic and other sessions also push),
-  then `npx tsc --noEmit`. Only run a full `next build` for structural changes
-  (new routes, new components). Dominic has asked not to burn usage on full
-  builds for copy changes.
+  then `npx tsc --noEmit`. **Do NOT run `next build` or take screenshots to check
+  changes (Dominic, 2026-11-06): he checks the live site himself.** Push after the
+  type check passes, and only build or screenshot if something can't be judged any
+  other way (and say why first).
 - Full build in a sandbox: Google Fonts and Supabase are unreachable, so mock them:
   `NEXT_FONT_GOOGLE_MOCKED_RESPONSES=<mock.js> NEXT_PUBLIC_SUPABASE_URL=https://example.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=x SUPABASE_SERVICE_ROLE_KEY=x npx next build`
   where mock.js exports a Proxy returning a dummy `@font-face` CSS string.
@@ -50,7 +51,7 @@ No CMS. Content is TypeScript data. Edit the data file, not the page.
 
 | File | What it holds |
 |---|---|
-| `lib/site.ts` | Every company fact: name, phone, address, licenses, stats (350+ homes, 7+ years, SFR #1, $16.0M / 110 deals), people bios. Pages must read from here, never hardcode. |
+| `lib/site.ts` | Every company fact: name, phone, address, licenses, stats (350+ homes, 7+ years, SFR #1), people bios. Pages must read from here, never hardcode. |
 | `lib/cities.ts` | 63 city pages (`/we-buy-houses/[city]`). `featured` = top 12. Visalia has `longContent`. |
 | `lib/cityFacts.ts` | Sourced Census data for all 63 cities (2020 count, July 2025 estimate, home value, owner rate, rent, income, household size, education, area) plus "about" history lines and incorporation dates. Rendered by `components/CityFactsSection.tsx` on every city page. Small towns QuickFacts does not cover only have the 2020 count, area, elevation and history. Add facts here, with a source. |
 | `lib/counties.ts` | 10 county hub pages (`/counties/[county]`). |
@@ -123,7 +124,7 @@ sitewide, Person, FAQ, Breadcrumb), `LeadForm`, `ContactForm`, `HeroOfferForm`,
   Madrid's photo + DRE #01882650 (`ListingBroker`).
 - Construction page (`/construction`) is linked only from the footer, About and
   Team pages (and search), not the main nav.
-- Do not touch the reviews page layout unless asked.
+- Reviews page restyled on request 2026-11-08; otherwise leave its layout alone.
 
 ## 5. SEO approach
 
@@ -222,7 +223,119 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 
 ## 9. Recent decisions (newest first, keep this updated)
 
-- 2026-11-06: Blog page upgraded on branch `blog-batch-1`: `components/BlogBody.tsx`
+- 2026-12-07 SEO audit Task 2 (first pass): every combo page now has its own section from
+  `lib/comboLocal.ts` (that city's Census numbers chosen per situation, real purchases
+  written out, history line) plus 1 to 2 data FAQs. Titles/H1s match searches ("Sell a Fire
+  Damaged House in Visalia, CA"), all 60 characters or less with the brand. Each situation
+  guide links its Visalia combo with a descriptive anchor. Shared text (scripts/
+  combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
+  whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
+  the shared bulk.
+- 2026-12-07 SEO audit Task 5 (page): /sell-your-house/code-violations retitled to "Sell a
+  House With Code Violations in California" (`metaTitleAbsolute`, no brand, 47 characters).
+  Old title: "Code Violations in Visalia? Sell Your House As-Is for Cash". 5 question FAQs added
+  (can you sell, to a cash buyer, fix before selling in CA, who pays, open case after sale),
+  replacing the old "Do I have to fix" FAQ. The blog draft is on `blog-drafts`.
+- 2026-12-07 SEO audit Task 4: Visalia page has a "Sell My House for Cash in Visalia" H2 with
+  H3s for inherited, water damage, fire damage, vacant, tenants, code violations and as-is, each
+  linking its Visalia combo page or guide (`searchSections[].subsections` in `lib/cities.ts`).
+  The other three searches were already covered (title "We Buy Houses in Visalia", H2 "Sell My
+  House Fast in Visalia, CA, As-Is"). City pages now show every purchase in that city (no
+  6-card cap). The SFR Analytics line links to sfranalytics.com/investors/ca/visalia-ca.
+  Anchors to the Visalia page: "We Buy Houses in Visalia" on every situation guide and the
+  homepage Cities section, "Sell My House Fast in Visalia" on every blog post. Fresno got
+  "Sell My House for Cash in Fresno" (H2) with "Sell My House As-Is in Fresno" and "Sell a
+  Hoarder House in Fresno" (H3s).
+- 2026-12-07 SEO audit Task 3 (edge-of-page-1 towns: Porterville, Reedley, Kingsburg, Dinuba,
+  Springville, Sanger, Livingston, Chowchilla, Lemoore, Corcoran, Merced, Madera): each has its
+  own hero line and a `searchSections` block in `lib/cities.ts` with H2s matching the Search
+  Console searches ("We Buy Houses in Reedley", "Sell Your House for Cash in Sanger", "Sell My
+  House Fast in Merced County"), written from that town's Census numbers and linking its combo
+  pages and neighbors. 9 towns got Wikipedia-sourced history lines (`about` +
+  `aboutSourceUrl` in `lib/cityFacts.ts`, shown with a source line). Madera's Wikipedia
+  history section is flagged as unreliable, so it only got the name origin. `nearby` in
+  cities.ts pins a town to the top of a page's "We Also Buy Houses Near" list (Porterville
+  and Lindsay now link Springville, which had no nearby links). Titles unchanged.
+- 2026-12-07 SEO audit Task 2 (second pass, Dominic chose D3 "trim"): each combo's statewide
+  explanation paragraphs were cut to the local facts plus short links to the full guide, and
+  11 generic FAQs that repeated on every city were dropped (the guides keep them). Shared
+  text now: core 61.0%, whole body 73.4%, core without the sitewide offer form 58.8%
+  (baseline 73.7% / 81.5%). Still above the 40% target. What is left in common is the
+  page frame (process steps, checklist, sibling links, reviews). Getting under 40% needs
+  hand-written copy per page; Visalia first if Dominic wants it.
+- 2026-12-07 SEO audit Task 1 (health check, `scripts/seo-health.mjs` on a mocked build):
+  /we-buy-houses/selma, /wasco and the /we-buy-houses hub plus all 90 combo pages build,
+  self-canonical, no noindex, in the sitemap. Combo pages get 7 to 22 internal links
+  (median 15; Madera and Merced lowest at 7). Every city page links all 6 of its combos.
+  Nothing needed fixing; their drop in Search Console is not a technical problem.
+- 2026-12-04: Partner page moved to `/partner` (`app/partner/page.tsx`, self-canonical,
+  sitemap). Header Partner button, footer, contact, llms.txt, site map diagram and blog
+  link all point there. `/partners` and the old `/partners/agents` 308-redirect to
+  `/partner` (next.config.js).
+- 2026-11-24 (v2): /deals rebuilt per Dominic. Header has the HJ logo. Order: Add New
+  Deal, search, stats. Statuses: New Lead, Contacted, Offer Sent, Contract Signed, Escrow
+  Opened, Closed. Privacy: RLS shows full rows only to the owner (`created_by`); everyone
+  sees address/status/type/date/owner of every deal via `deal_directory()`. Ownerless
+  seed deals show "House Junkies". Duplicate address check on Add ("That deal has
+  already been submitted by ..."), matching in `lib/deals/address.ts`. Add Deal is a
+  7 step wizard (address, type, ARV + up to 5 comps, sqft + rehab level incl. Clean Out
+  $15, finders fee min $2,000, hold 3/6/9/12 months at 10%, listing Legacy 6% or self
+  3%) then results: Our Max Offer = purchase price that leaves 20% profit on all-in,
+  Opening Offer = 25%, both rounded down to $500 (`lib/deals/calc.ts`). Success screen
+  then "Add More Info" CRM (`components/deals/DealDetail.tsx`, + Add Info menu). DB
+  changes in `supabase/deals_v2.sql`.
+- 2026-11-24: Internal deal tracker at `/deals` merged to main. Supabase project
+  `housejunkies-site` (ref eivcvkobsaamefnsqyfc, org 14dayscash's Org) created in
+  this session; it holds the site tables from `supabase/schema.sql` plus `deals`.
+  The old Supabase account's login is unknown, so its data was not moved.
+- 2026-11-08 (night): Homepage order changed by Dominic to: Header, Hero, Stats bar,
+  How It Works, Cash vs Listing (#compare), Situations, Reviews, soft CTA, Cities,
+  Recent Purchases, One Call One Team, FAQ (#faq), Explore, Footer.
+- 2026-11-08 (later): Every remaining page moved to the new look in one push:
+  city (63), city + situation (90), situation (13), county (10), contact,
+  how-it-works, partners/agents, construction, reviews, projects/[slug],
+  buy/[type], blog index, get-offer-success, 404. Same words, H1/H2/H3 keyword
+  headings, FAQs, schema and URLs; only the containers changed. New shared
+  helpers in Shared.tsx: Section, Pills, CheckList, FactList, OfferCard
+  (sidebar form with "Get Your FREE Offer" top), Sources, cardCls;
+  ReviewsSection now takes title/sub/children. CityFactsSection restyled.
+  All arrow links are Title Case. Dominic: do not police his figures ("7 to 30
+  days", "as little as 7", private capital/lenders, older SFR numbers are fine).
+- 2026-11-08: Site-wide overhaul to match the homepage. Shared sections live in
+  `components/sections/Shared.tsx` (PageHero, SectionHeader, ReviewsSection,
+  CompareMini/CompareCards, SituationGrid, CountyGrid, FaqList) with content in
+  `lib/homeContent.ts`. Every major page ends with the Google review slider.
+  Overhauled: /get-offer (Get Your FREE Offer on the form, Why Choose Us box),
+  /how-we-calculate-your-offer, /sell-your-house, /we-buy-houses, /projects (stat
+  line and Featured Renovation removed), /buy, /compare (check vs X cards),
+  /about (AI team photo removed, less ego, same facts), /team, /team/[slug], /faq
+  (dropdowns, "House Junkies Frequently Asked Questions"). /explore untouched.
+- 2026-11-07: Homepage revamp finished (order: Header, Hero, Stats bar, How It Works,
+  Situations, Cities by county, Google review slider, Recent Purchases snapshot,
+  Cash vs Listing comparison (#compare), One Call One Team (vertical integration),
+  soft CTA with Visit in Person, 8-question FAQ dropdown (#faq), site map button,
+  Footer). Desktop header: once the sticky offer shows, the glowing offer form
+  REPLACES the nav links (logo left, phone right). Phones: floating card under the
+  header. **Standing rule (Dominic): the homepage carries the internal linking, and
+  homepage buttons keep the visitor on the homepage (jump to #compare, #faq, etc.)
+  unless the link is clearly to a specific page (projects, FAQ page, about, team).**
+- 2026-11-06: Homepage header + hero overhaul (Dominic's mockup, modeled on Home
+  Helpers / Dean Rogers). Header: original small logo + "House Junkies" wordmark
+  (Dominic preferred it over the full logo), About/FAQ/Reviews/Projects/Blog/Partner/
+  Contact centered, yellow phone pill. The We Buy Houses and Situations dropdowns
+  were removed from the desktop nav at his request (mobile menu and footer keep
+  them). Hero: office photo background (desktop uses a tighter crop,
+  `hero-office-desktop.jpg`, so the House Junkies sign shows), 50% black overlay,
+  Abel cutout left with name block ("CEO & Owner" is Dominic's wording), white
+  card right with the H1 "Sell Your Home Fast in the Central Valley!", "Get Your
+  FREE Offer in Less Than 24 Hours", address + Get My Offer, 3 checkmarks, Google
+  + BBB badges. Hero is one screen tall on desktop (fits 1365x600 with no scroll).
+  Do not change colors or fonts from his mockups.
+- 2026-11-06: Blog: FAQ is a native dropdown (details/summary), post hero image is
+  small inside the black header with a thin white border, hero images are free
+  Unsplash stock. Vercel preview deploys fail on this project (production is
+  fine); judge deploys by the Production deployment status, not the commit status.
+- 2026-11-06: Blog page upgraded live on main; drafts wait on branch `blog-drafts`: `components/BlogBody.tsx`
   renderer, BlogPosting + Breadcrumb schema on every post, FAQPage schema, byline
   links to team page, per-file posts in `lib/posts/`. Old 3 posts render unchanged.
 - 2026-11-06: Built BLOG_BRAIN.md from all 13 posts and BLOG_GAP_LIST.md (about 115
@@ -257,14 +370,80 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 
 ## 10. Open items
 
+- /deals v3 + /admin (2026-11-24): deal page shows the live OFFER BREAKDOWN with
+  editable rehab level, timeline, interest, closing cost and finders fee
+  (`components/deals/OfferEditor.tsx`), up to 5 photos per deal (private bucket
+  `deal-photos`, path `<user id>/<deal id>/<file>.jpg`, `DealPhotos.tsx`), and Deal Info
+  that reads as fixed boxes with an EDIT button (`DealInfo.tsx`). `/admin`
+  (`AdminApp.tsx`) is a read-only view of every account and deal for admins in
+  `public.admins` (add with `select private.make_admin('email');`). Admins can read
+  every deal, so /deals filters My Deals by `created_by`. DB: `supabase/deals_v3.sql`.
+- /deals + /admin look (Dominic, 2026-11-24): dark app style (black page, charcoal
+  cards, yellow actions, green money), no site header/footer (`HideOnInternal`), sticky black
+  top bar, phone floating pill bar (Home, yellow +, Profile; sticky in the page flow,
+  NOT position fixed, because iPhone Safari drops fixed bars mid-screen), Profile shows
+  only name, email, deal count and sign out (no admin link; admins go to /admin), photo cover cards, "Pipeline Value /
+  Finders Fees" headline (open deals only, no extra subtext), one color per status
+  (`STATUS_COLORS` in `components/deals/ui.tsx`), slide/count-up/confetti motion
+  (keyframes at the end of `app/globals.css`). Keep new screens in this style.
+- /hj-probate (Dominic, 2026-12-03): probate case suite for Dominic, Abel, Ciara and
+  Stephanie (paralegal), same login and dark look as /deals. Access = `public.probate_members`
+  (DB-enforced on every table and the `probate-files` bucket); turn on with the Probate
+  Access switch in /admin or `select private.make_probate_member('email');`. Cases with 9
+  statuses, Overview sections (Property, Estate and Court, Seller / Personal Rep, Estate
+  Attorney, Contract and Escrow, Summary), Heirs (consent tracking), Dates (presets, past
+  due / upcoming / done), Files (PDFs/scans up to 50 MB, categories), Notes (chat-style case
+  log). Code: `components/probate/`, `lib/probate/types.ts`, `app/hj-probate/`.
+  `/probate` redirects there (next.config.js); `/HJ-probate` capital versions go through
+  `middleware.ts` (exact match, no loop). DB: `supabase/probate_v1.sql`.
+  v2 (Dominic, 2026-12-03): calmer, larger type for our paralegal (less boxy, label/value
+  rows). Case page KEEPS TABS (Overview, Heirs, Dates, Files, Notes); Dominic does not want
+  the case info on one page. Overview = Upcoming Dates (next 3) + details; Estate Attorney
+  removed from view. New Case is ONE long form, every field optional (blank address saves
+  as "Address Not Added"). Plain Add Date form (no presets). Files look like a folder with
+  category divider tabs. Pop-ups use `Sheet` (portal to body) so animated parents cannot
+  trap them (that was the Add Heir bug). Notifications bell: DB triggers write
+  `probate_events` for new case / new note / status change; `probate_seen` tracks read.
+  DB: `supabase/probate_v2_notifications.sql`.
+- 2026-12-01 incident: `private.make_admin` / `make_partner` / `set_display_name` used a
+  parameter named `email`, which Postgres read as the `auth.users.email` column, so they
+  matched EVERY user. Running the team list made all 22 accounts admins and partners.
+  Fixed (they now use `$1`/`$2`) and the lists were reset: admins = Dominic, Abel;
+  partners = Evan Rocha, Michael Candell, Arnold Valencia, MOB Strategies. In SQL
+  functions never name a parameter the same as a column it is compared to.
+- /admin accounts (2026-12-01): + ADD ACCOUNT and a pencil EDIT on each account card
+  (name, email, new password, Team/Partner, Admin access). Runs `public.admin_save_user`
+  (admins only, checked in the DB; you cannot remove your own admin access; partners
+  cannot be admins). DB: `supabase/deals_v5_admin_accounts.sql`. DELETE ACCOUNT in the
+  edit sheet runs `public.admin_delete_user` (admins only, not yourself); the person's
+  deals are kept and become "House Junkies" (created_by set null). DB: `deals_v6_admin_delete.sql`.
+- /deals partners (Dominic, 2026-11-26): outside wholesalers (e.g. Evan Rocha, Central
+  Valley Homebuyer) are in `public.partners`. Same app and login; the DB limits them to
+  their own deals (`deal_directory()` returns only theirs, Team Deals is hidden) and the
+  duplicate check `find_existing_deal()` tells them only "House Junkies has already saved
+  this deal!". Team still sees partner deals; /admin tags them PARTNER. Add one with
+  `select private.add_partner('Name', 'email', 'password');`. DB: `supabase/deals_v4_partners.sql`.
+  Later plan: a public App Store build where anyone snaps a photo, submits a deal and
+  earns points for details (contact number, situation, and so on).
+- /deals (Dominic, 2026-11-25): Add Deal is 5 steps (Address, ARV + comps, Rehab,
+  Finders Fee, Timeline, then CALCULATE). New deals default to Flip and Legacy listing;
+  Deal Type is changed next to Status on the deal page and Listing in the offer
+  breakdown controls. Every dashboard stat box counts only the user's own deals.
+- /deals text rule (Dominic, 2026-11-24): labels are Title Case ("6 Months") or ALL CAPS;
+  only questions and small helper text use normal sentence case. Filters and stat
+  labels are caps. Team Deals lists every deal, the user's own included.
+- /deals: add team users with `supabase/team_users.sql` (one line per person:
+  `select private.add_team_user('Name', 'email', 'password');` in the SQL editor; the
+  helper is already installed). Display name = `raw_user_meta_data.display_name`.
+  Turn off public sign ups. Seed has 16 deals; 2 more were mentioned (18) but not in the repo.
 - Google Places autocomplete for address fields: code is in, needs an API key with
   billing (`NEXT_PUBLIC_GOOGLE_PLACES_API_KEY`). Dominic deferred it.
 - Abel's Facebook URL for `sameAs` (only add a URL Dominic gives you).
 - No official code enforcement source found yet for Clovis, Exeter, Lindsay, Delano,
   or county code agencies for Kings, Merced, Madera. Those pages use general wording.
 - City pages: every city now has a Census data section and, for 29 of them, "about"
-  history lines. Still to do: "about" lines for the other 34 cities, unique hero
-  descriptions (59 of 63 still share one), and real purchases once Dominic adds them.
+  history lines. Still to do: "about" lines for the other 25 cities, unique hero
+  descriptions (47 of 63 still share one; the 12 Task 3 towns are done), and real purchases once Dominic adds them.
 - Request indexing in Search Console for the top pages, and click "Validate fix" on
   the 11 duplicate pages after the next deploy. Re-pull Search Console Oct 29, Nov 12.
 - Next waves under the new strategy: city + situation pages for all 63 cities,

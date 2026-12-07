@@ -98,7 +98,7 @@ const originalPosts: HouseJunkiesPost[] = [
       { label: "We buy houses in Porterville", url: "https://housejunkiesinc.org/we-buy-houses/porterville" },
       { label: "We buy houses in Tulare County", url: "https://housejunkiesinc.org/counties/tulare-county" },
       { label: "Cash Offer vs. Listing", url: "https://housejunkiesinc.org/compare" },
-      { label: "Partner With Us", url: "https://housejunkiesinc.org/partners/agents" },
+      { label: "Partner With Us", url: "https://housejunkiesinc.org/partner" },
     ],
   },
   {

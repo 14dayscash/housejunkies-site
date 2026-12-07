@@ -9,7 +9,9 @@ export type SituationData = {
   slug: string;
   title: string;
   navLabel: string; // one word, for the header dropdown
+  homeCard: string; // 1-2 sentence blurb for the homepage Situations grid
   metaTitle: string;
+  metaTitleAbsolute?: boolean; // true = no " | House Junkies" appended (keeps it under 60 characters)
   metaDescription: string;
   summary: string;
   // Optional richer content, used only where we have real, sourced detail to
@@ -30,6 +32,8 @@ export const situations: SituationData[] = [
   {
     slug: "inherited-property",
     navLabel: "Inherited",
+    homeCard:
+      "Inherited a house you do not want to fix, clean out, or keep? We buy it as-is, work alongside probate if it is still open, and you can leave behind anything you do not want.",
     title: "Sell an Inherited House",
     metaTitle: "Sell an Inherited House in Visalia & Tulare County",
     metaDescription:
@@ -51,6 +55,8 @@ export const situations: SituationData[] = [
   {
     slug: "probate",
     navLabel: "Probate",
+    homeCard:
+      "Our probate team works with your attorney through Letters, court confirmation, and every notice, so the house can sell while the rest of the estate keeps moving.",
     title: "Sell a House in Probate",
     metaTitle: "Sell an Inherited House During Probate in Visalia, CA",
     metaDescription:
@@ -88,6 +94,8 @@ export const situations: SituationData[] = [
   {
     slug: "foreclosure",
     navLabel: "Foreclosure",
+    homeCard:
+      "Behind on payments or got a Notice of Default? A cash sale before the trustee sale can pay off the loan and protect the equity you have left. Call early, time matters.",
     title: "Sell Before Foreclosure",
     metaTitle: "Facing Foreclosure in Visalia, CA? Your 5 Options",
     metaDescription:
@@ -140,6 +148,8 @@ export const situations: SituationData[] = [
   {
     slug: "divorce",
     navLabel: "Divorce",
+    homeCard:
+      "Selling a shared house during a divorce is hard enough. We work with both owners, and both attorneys if needed, on a clear price and a closing date that fits the case.",
     title: "Sell a House During Divorce",
     metaTitle: "Selling a House During Divorce in Visalia",
     metaDescription:
@@ -161,6 +171,8 @@ export const situations: SituationData[] = [
   {
     slug: "fire-damage",
     navLabel: "Fire Damage",
+    homeCard:
+      "Smoke, soot, or a full burn, we buy fire-damaged houses as-is. Our licensed construction crew handles the rebuild, not you.",
     title: "Sell a Fire-Damaged House",
     metaTitle: "Fire-Damaged House in Visalia? Sell It As-Is for Cash",
     metaDescription:
@@ -201,6 +213,8 @@ export const situations: SituationData[] = [
   {
     slug: "water-damage",
     navLabel: "Water Damage",
+    homeCard:
+      "Burst pipes, roof leaks, flooding, or mold. You do not have to dry it out or tear it open first. We make offers on water-damaged houses in their current condition.",
     title: "Sell a Water-Damaged House",
     metaTitle: "Sell a Water-Damaged House in the Central Valley",
     metaDescription:
@@ -222,8 +236,11 @@ export const situations: SituationData[] = [
   {
     slug: "code-violations",
     navLabel: "Violations",
+    homeCard:
+      "Open code cases, fines, or a red tag from the city? We buy houses with violations and work out the fixes with the city after closing.",
     title: "Sell a House With Code Violations",
-    metaTitle: "Code Violations in Visalia? Sell Your House As-Is for Cash",
+    metaTitle: "Sell a House With Code Violations in California",
+    metaTitleAbsolute: true,
     metaDescription:
       "Got a code violation, red tag, or city notice on a Visalia house? House Junkies buys houses with open violations as-is, in any condition, with no repairs.",
     summary:
@@ -254,7 +271,11 @@ export const situations: SituationData[] = [
     faqs: [
       { question: "Can I sell a house that's currently red-tagged?", answer: "Yes, we buy red-tagged and code-violation properties regularly." },
       { question: "Will the violations show up when you research my property?", answer: "Likely yes, and that's fine, our construction arm is used to working through the local code enforcement process." },
-      { question: "Do I have to fix the violations before I sell?", answer: "No. House Junkies buys houses with open code violations as-is. We price the repairs into our offer, and our own licensed crew handles the work and the permits after we close." },
+      { question: "Can you sell a house with code violations?", answer: "Yes. California does not stop an owner from selling a house with open code violations. The open case, and any code lien the city or county has recorded, stays with the property, so the buyer has to be willing to take it on. Many lenders will not finance a house with serious open problems, which is why most of these houses sell to cash buyers." },
+      { question: "Can you sell a house with code violations to a cash buyer?", answer: "Yes, and that is the most common way these houses sell. A cash buyer has no lender asking for an appraisal or a repair list, so the violations do not hold up the sale. House Junkies buys houses with open violations as-is, gives you a written offer within 24 hours of the walkthrough, and most sales close in about 14 days." },
+      { question: "Do you have to fix code violations before selling in California?", answer: "No. There is no general California rule that you must fix code violations before you sell. You do have to tell the buyer about problems you know about: the Transfer Disclosure Statement most California sellers fill out asks about work done without permits and about any notices of abatement or citations against the property. Some cities have their own rules at sale, so check with yours. When you sell to House Junkies, we price the repairs into the offer and our own licensed crew does the work and pulls the permits after we close." },
+      { question: "Who pays for code violations when a house sells?", answer: "It depends on the deal. Code fines or liens recorded against the property are usually paid out of the seller's proceeds through escrow at closing, because the title company needs a clean title. When you sell as-is, the repair work itself becomes the buyer's job. With House Junkies, the repair cost is already priced into our offer, and we pay for the work ourselves after closing." },
+      { question: "What happens to an open code case after the sale?", answer: "The case stays open on the property until the work is done and the city or county signs it off. The new owner takes over dealing with the code officer. When we buy, House Junkies Construction (CA LIC#1077593) pulls the permits and works the case until it is closed." },
       { question: "Who handles code enforcement in Visalia?", answer: "Inside city limits, it is the City of Visalia's Neighborhood Preservation Division, also called Code Enforcement, at (559) 713-4534. Weed and fire hazard notices come from the Visalia Fire Department. Outside city limits, Tulare County RMA Code Compliance handles it at (559) 624-7060." },
       { question: "How long do I have to fix a code violation in Visalia?", answer: "It depends on the problem. Since the City's 2026 update, the deadline is based on how serious the violation is, and safety problems have to be fixed right away. You also have 60 working days to appeal after a notice of correction is issued." },
       { question: "What if the city already put a lien on my house?", answer: "You can still sell. Code enforcement costs that the City turns into a lien are usually paid off out of the sale at closing, through escrow, before you get your money." },
@@ -263,6 +284,8 @@ export const situations: SituationData[] = [
   {
     slug: "with-tenants",
     navLabel: "Tenants",
+    homeCard:
+      "Tired of late rent, repairs, or tenants who won't leave? We buy rentals while still occupied, so you do not have to handle the move-out.",
     title: "Sell a Rental With Tenants",
     metaTitle: "Sell a Rental Property With Tenants in Visalia",
     metaDescription:
@@ -287,6 +310,8 @@ export const situations: SituationData[] = [
   {
     slug: "vacant",
     navLabel: "Vacant",
+    homeCard:
+      "An empty house still costs you taxes, insurance, and break-in worries every month. We buy vacant houses fast so the bills stop.",
     title: "Sell a Vacant House",
     metaTitle: "Vacant House in Visalia? Sell It As-Is for Cash",
     metaDescription:
@@ -328,6 +353,8 @@ export const situations: SituationData[] = [
   {
     slug: "liens",
     navLabel: "Liens",
+    homeCard:
+      "Back taxes, mechanics liens, judgments, or old code liens. They get paid off out of escrow at closing, and you keep what is left.",
     title: "Sell a House With Liens or Back Taxes",
     metaTitle: "Sell a House With Liens or Tax Debt in Tulare County",
     metaDescription:
@@ -349,6 +376,8 @@ export const situations: SituationData[] = [
   {
     slug: "hoarder-house",
     navLabel: "Hoarder House",
+    homeCard:
+      "Too much stuff to even know where to start? Leave it all. We buy hoarder houses as-is and handle the full clean-out ourselves.",
     title: "Sell a Hoarder House",
     metaTitle: "Sell a Hoarder House in Visalia & the Central Valley",
     metaDescription:
@@ -376,6 +405,8 @@ export const situations: SituationData[] = [
   {
     slug: "as-is",
     navLabel: "As-Is",
+    homeCard:
+      "Old roof, bad foundation, or just outdated. Skip the repairs, inspections, and the showings. We buy the house exactly as-is.",
     title: "Sell As-Is, No Repairs",
     metaTitle: "Sell Your House As-Is in Visalia | No Repairs Needed",
     metaDescription:
@@ -400,6 +431,8 @@ export const situations: SituationData[] = [
   {
     slug: "relocating",
     navLabel: "Relocating",
+    homeCard:
+      "New job, family move, or military orders? We can close on a schedule that works for you, even if you've already left the area.",
     title: "Sell Fast Because You're Relocating",
     metaTitle: "Relocating? Sell Your House Fast in Visalia",
     metaDescription:
