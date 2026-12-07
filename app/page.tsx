@@ -62,11 +62,13 @@ const homeFaqs = [
 ];
 
 
-// SEO TEST (started 2026-10-08): the homepage had 12 clicks / 429 impressions
-// at avg position 7.2 (Search Console). Previous title: "We Buy Houses in
-// Visalia, CA | House Junkies". Compare CTR in Search Console after 3 weeks.
+// Homepage title (Dominic picked option A, 2026-12-07, SEO audit D2). The old
+// title "We Buy Houses in Visalia, CA | Cash Offer in 24 Hours" was the same as
+// /we-buy-houses/visalia. The layout adds " | House Junkies", so a search for
+// "House Junkies Visalia" matches the title. Earlier: "We Buy Houses in
+// Visalia, CA | House Junkies" (test started 2026-10-08).
 export const metadata: Metadata = {
-  title: { absolute: "We Buy Houses in Visalia, CA | Cash Offer in 24 Hours" },
+  title: "Sell Your House Fast for Cash in Visalia, CA",
   description:
     "Local cash home buyers in Visalia, ranked #1 by volume (SFR Analytics). Written offer in 24 hours, no fees, no repairs. Call (559) 368-8956.",
   alternates: { canonical: "/" },

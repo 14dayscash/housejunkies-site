@@ -238,6 +238,10 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 (Dominic: "Option A", "Push all blog posts"): homepage title is now "Sell Your
+  House Fast for Cash in Visalia, CA" (layout adds the brand); old title in app/page.tsx.
+  Live: code violations, water damage and mold, hoarder house, probate timeline, probate cost
+  (all dated Dec 7), plus the 2 new FAQs and guide links on the "sell before probate" post.
 - 2026-12-07 SEO audit Task 9: every lead and contact message now saves the visitor's first
   landing page, outside referrer, and utm_source / utm_medium / utm_campaign
   (`lib/attribution.ts`, captured once per browser by `AttributionTracker` in the layout;
@@ -482,13 +486,6 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 - Internal link block (links to the pages Google has not crawled yet) on the homepage
   and footer. Explained to Dominic, waiting on his yes.
 - SEO audit Dec 2026, waiting on Dominic:
-  - Blog drafts on `blog-drafts` (not live): code violations, water damage and mold,
-    hoarder house, probate timeline, plus the older probate cost draft. Each goes live only
-    on his "post". The timeline post links the probate cost post, so post both together.
-  - Update to the live probate post (2 question FAQs + guide links) is on `blog-drafts`,
-    waiting for "push".
-  - D2 homepage title: 2 options given, he picks. The homepage title currently matches the
-    Visalia page title exactly.
   - Combo pages are still about 61% shared text vs the 40% target. Next step is hand-written
     copy per page, Visalia first, if he wants it.
   - The disclosure form (TDS, Civil Code 1102.6) item wording used on the code violations

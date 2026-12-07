@@ -5,6 +5,7 @@ export const post: HouseJunkiesPost = {
   "title": "Can You Sell an Inherited House Before Probate Is Finished? A Visalia and Tulare County Guide",
   "metaTitle": "Sell an Inherited House Before Probate Ends",
   "date": "November 6, 2026",
+  "updated": "December 7, 2026",
   "category": "Probate and Inherited Property",
   "author": "Dominic McClelland",
   "authorSlug": "dominic-mcclelland",
@@ -58,7 +59,7 @@ export const post: HouseJunkiesPost = {
     "- **BBB Accredited with an A+ rating.**",
     "- **One company from start to finish.** House Junkies is part of Ulloa Investment Group, which also owns House Junkies Construction (CA LIC #1077593) and Legacy Real Estate (DRE #02165291). Ulloa Investment Group funds every deal in-house. No banks, no hard money companies, no outside investors whose approval we are waiting on.",
     "- **A local office you can walk into,** at 801 W Main St in Visalia.",
-    "We buy inherited and probate houses all over the county. See how it works in [Visalia](/we-buy-houses/visalia/probate), [Tulare](/we-buy-houses/tulare/probate), and [Porterville](/we-buy-houses/porterville/probate), or everywhere we buy in [Tulare County](/counties/tulare-county).",
+    "We buy inherited and probate houses all over the county. See how it works in [Visalia](/we-buy-houses/visalia/probate), [Tulare](/we-buy-houses/tulare/probate), and [Porterville](/we-buy-houses/porterville/probate), or everywhere we buy in [Tulare County](/counties/tulare-county). For the full picture, read our guides to [selling a probate house](/sell-your-house/probate) and [selling an inherited house](/sell-your-house/inherited-property), or see [selling an inherited or probate house in Visalia](/we-buy-houses/visalia/probate).",
     "## How a sale with House Junkies works at each stage",
     "1. **Call or Text.** Tell us where things stand. Is there a will? Has anyone filed? Do you have Letters yet? If you do not know, that is fine. That is what the call is for.",
     "2. **We look at the house.** A walkthrough, usually within a day. You do not need to clean it out first.",
@@ -75,6 +76,14 @@ export const post: HouseJunkiesPost = {
     "*This post covers general information about California probate law as of November 2026 and is not legal advice. Dollar thresholds change and every estate is different. Talk to a licensed probate attorney about your specific situation.*"
   ],
   "faqs": [
+    {
+      "question": "What's the process for selling an inherited house in California?",
+      "answer": "First, check how the house was held. A house in a trust is sold by the trustee, and a house with a surviving joint tenant or a transfer on death deed usually skips probate. If the house was in the person's name alone, someone files for probate (or, for a primary residence worth $750,000 or less with a death on or after April 1, 2025, a simpler succession petition). The court appoints a personal representative and issues Letters. With full authority, they give the heirs a 15-day Notice of Proposed Action and sell. With limited authority, a judge confirms the sale at a hearing. The sale closes through escrow and the money goes to the estate."
+    },
+    {
+      "question": "How does probate affect selling a house in California?",
+      "answer": "Probate decides who can sign and how fast. Nobody can sell the house until the court appoints a personal representative. After that, full authority lets the sale move like a normal sale after a 15-day notice to heirs, while limited authority adds a court confirmation hearing where other buyers can overbid. Probate does not have to be finished before the house closes."
+    },
     {
       "question": "Can I sell my parents' house before probate is closed in California?",
       "answer": "Yes, if a personal representative has been appointed and has authority to sell. Probate does not have to be finished. The sale can close while the rest of the estate is still being settled."
