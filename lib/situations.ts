@@ -35,7 +35,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Inherited a house you do not want to fix, clean out, or keep? We buy it as-is, work alongside probate if it is still open, and you can leave behind anything you do not want.",
     title: "Sell an Inherited House",
-    metaTitle: "Sell an Inherited House in Visalia & Tulare County",
+    metaTitle: "Sell an Inherited House in California",
     metaDescription:
       "Inherited a house in the Central Valley? We buy inherited properties as-is, in any condition, and can work alongside the probate process.",
     summary:
@@ -58,7 +58,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Our probate team works with your attorney through Letters, court confirmation, and every notice, so the house can sell while the rest of the estate keeps moving.",
     title: "Sell a House in Probate",
-    metaTitle: "Sell an Inherited House During Probate in Visalia, CA",
+    metaTitle: "Sell a House in Probate in California",
     metaDescription:
       "How California probate actually works, and how House Junkies can get you paid faster than waiting out a full 12 to 18 month probate.",
     summary:
@@ -97,7 +97,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Behind on payments or got a Notice of Default? A cash sale before the trustee sale can pay off the loan and protect the equity you have left. Call early, time matters.",
     title: "Sell Before Foreclosure",
-    metaTitle: "Facing Foreclosure in Visalia, CA? Your 5 Options",
+    metaTitle: "Facing Foreclosure in California? 5 Options",
     metaDescription:
       "Behind on house payments in Visalia or Tulare County? Learn California's foreclosure timeline and your 5 options, including a fast cash sale to House Junkies.",
     summary:
@@ -174,7 +174,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Smoke, soot, or a full burn, we buy fire-damaged houses as-is. Our licensed construction crew handles the rebuild, not you.",
     title: "Sell a Fire-Damaged House",
-    metaTitle: "Fire-Damaged House in Visalia? Sell It As-Is for Cash",
+    metaTitle: "Fire Damaged House? Sell It As-Is for Cash",
     metaDescription:
       "Had a house fire in Visalia or Tulare County? House Junkies buys fire-damaged houses as-is, with our own licensed crew (CA LIC#1077593). No repairs, no cleanup.",
     summary:
@@ -216,7 +216,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Burst pipes, roof leaks, flooding, or mold. You do not have to dry it out or tear it open first. We make offers on water-damaged houses in their current condition.",
     title: "Sell a Water-Damaged House",
-    metaTitle: "Sell a Water-Damaged House in the Central Valley",
+    metaTitle: "Sell a Water Damaged House in Visalia",
     metaDescription:
       "We buy water-damaged and flood-affected properties as-is throughout the Central Valley.",
     summary:
@@ -287,7 +287,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Tired of late rent, repairs, or tenants who won't leave? We buy rentals while still occupied, so you do not have to handle the move-out.",
     title: "Sell a Rental With Tenants",
-    metaTitle: "Sell a Rental Property With Tenants in Visalia",
+    metaTitle: "Sell a Rental With Tenants in California",
     metaDescription:
       "Tired landlord? We buy occupied rental properties, including ones with problem tenants, throughout the Central Valley.",
     summary:
@@ -313,7 +313,7 @@ export const situations: SituationData[] = [
     homeCard:
       "An empty house still costs you taxes, insurance, and break-in worries every month. We buy vacant houses fast so the bills stop.",
     title: "Sell a Vacant House",
-    metaTitle: "Vacant House in Visalia? Sell It As-Is for Cash",
+    metaTitle: "Sell a Vacant House in Visalia for Cash",
     metaDescription:
       "Own an empty house in Visalia or Tulare County? House Junkies buys vacant houses as-is, no matter how long they have sat. No cleanup, no repairs, no fees.",
     summary:
@@ -356,7 +356,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Back taxes, mechanics liens, judgments, or old code liens. They get paid off out of escrow at closing, and you keep what is left.",
     title: "Sell a House With Liens or Back Taxes",
-    metaTitle: "Sell a House With Liens or Tax Debt in Tulare County",
+    metaTitle: "Sell a House With Liens in Tulare County",
     metaDescription:
       "We buy houses with liens, judgments, or delinquent property taxes attached, and can help work through what's owed at closing.",
     summary:
@@ -379,7 +379,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Too much stuff to even know where to start? Leave it all. We buy hoarder houses as-is and handle the full clean-out ourselves.",
     title: "Sell a Hoarder House",
-    metaTitle: "Sell a Hoarder House in Visalia & the Central Valley",
+    metaTitle: "Sell a Hoarder House in Visalia and Fresno",
     metaDescription:
       "Packed house, no cleanout budget? We buy hoarder and heavily cluttered houses as-is in Visalia and the Central Valley. No cleaning, no judgment, cash offer in 24 hours.",
     summary:
@@ -408,7 +408,7 @@ export const situations: SituationData[] = [
     homeCard:
       "Old roof, bad foundation, or just outdated. Skip the repairs, inspections, and the showings. We buy the house exactly as-is.",
     title: "Sell As-Is, No Repairs",
-    metaTitle: "Sell Your House As-Is in Visalia | No Repairs Needed",
+    metaTitle: "Sell Your House As-Is, No Repairs Needed",
     metaDescription:
       "Selling a fixer-upper? Skip the repair list. We buy houses as-is throughout the Central Valley, from small fixes to major renovation needs.",
     summary:

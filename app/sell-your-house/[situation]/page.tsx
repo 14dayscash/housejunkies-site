@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/seoTitle";
 import Link from "next/link";
 import { situations, getSituation } from "@/lib/situations";
 import { cities } from "@/lib/cities";
@@ -43,7 +44,7 @@ export function generateMetadata({ params }: { params: { situation: string } }):
   const situation = getSituation(params.situation);
   if (!situation) return {};
   return {
-    title: situation.metaTitleAbsolute ? { absolute: situation.metaTitle } : situation.metaTitle,
+    title: situation.metaTitleAbsolute ? { absolute: situation.metaTitle } : pageTitle(situation.metaTitle),
     description: `${situation.metaDescription} Call ${site.phone}.`,
     alternates: { canonical: `/sell-your-house/${situation.slug}` },
   };

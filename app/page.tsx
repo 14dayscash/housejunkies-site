@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { HeroOfferForm } from "@/components/HeroOfferForm";
 import { site } from "@/lib/site";
@@ -83,22 +83,7 @@ export default function HomePage() {
         {/* Desktop uses a tighter crop of the right end of the building so
             the House Junkies sign lands between Abel and the offer card.
             Phones keep the full-width photo (the card covers the top there). */}
-        <Image
-          src="/images/office/hero-office.jpg"
-          alt="The House Junkies Inc. office building in the Central Valley"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-center md:hidden"
-        />
-        <Image
-          src="/images/office/hero-office-desktop.jpg"
-          alt="The House Junkies Inc. office building with the House Junkies sign"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 hidden object-cover object-[50%_18%] md:block"
-        />
+        <HeroBackground />
         <div className="absolute inset-0 -z-10 bg-black/50" aria-hidden="true" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-2 px-4 pt-3 md:h-[calc(100svh-68px)] md:max-h-[760px] md:min-h-[460px] md:grid-cols-[45fr_55fr] md:gap-8 md:px-8 md:pt-0 lg:h-[calc(100svh-76px)] lg:px-12">
@@ -537,5 +522,35 @@ export default function HomePage() {
       </section>
 
     </div>
+  );
+}
+
+// Hero background (SEO audit Task 7, Dec 2026): one <picture>, so phones only
+// download the phone crop and desktops only the desktop crop. Before, both
+// photos were marked priority and every phone preloaded the desktop file too.
+// Same photos, crops and positions as before. Quality is a little lower on
+// the phone file, which sits under the 50% black overlay.
+function HeroBackground() {
+  const common = { fill: true, priority: true, sizes: "100vw" } as const;
+  const {
+    props: { srcSet: desktop },
+  } = getImageProps({ ...common, src: "/images/office/hero-office-desktop.jpg", alt: "" });
+  const {
+    props: { srcSet: _mobileSet, ...mobile },
+  } = getImageProps({
+    ...common,
+    quality: 60,
+    src: "/images/office/hero-office.jpg",
+    alt: "The House Junkies Inc. office building with the House Junkies sign",
+  });
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={desktop} sizes="100vw" />
+      <img
+        {...mobile}
+        srcSet={_mobileSet}
+        className="-z-20 object-cover object-center md:object-[50%_18%]"
+      />
+    </picture>
   );
 }

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/seoTitle";
 import Link from "next/link";
 import { houseJunkiesPosts, getHouseJunkiesPost } from "@/lib/houseJunkiesPosts";
 import { cities } from "@/lib/cities";
@@ -17,7 +18,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = getHouseJunkiesPost(params.slug);
   if (!post) return {};
   return {
-    title: post.metaTitle ?? post.title,
+    title: pageTitle(post.metaTitle ?? post.title),
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {

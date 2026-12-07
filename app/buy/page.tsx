@@ -9,7 +9,7 @@ import { PropertyCard } from "@/components/PropertyCard";
 import { PageHero, SectionHeader, ReviewsSection, linkCls } from "@/components/sections/Shared";
 
 export const metadata: Metadata = {
-  title: "Property for Sale in Visalia, CA | Homes, Land & Investment Property",
+  title: "Homes and Land for Sale in Visalia, CA",
   description:
     "Homes, investment property, buildings, and land for sale in Visalia and Tulare County from a local group that buys, renovates, and sells. Call (559) 368-8956.",
   alternates: { canonical: "/buy" },

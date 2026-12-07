@@ -231,6 +231,16 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 SEO audit Task 7: homepage hero is one <picture> (`HeroBackground` in
+  app/page.tsx) so phones skip the desktop photo; same look. The 13 images with no alt were
+  the stock aerial photo behind the Situations grid (alt now describes it). Every title is 60
+  characters or less with the brand, and none repeat it: use `pageTitle()` / `weBuyTitle()`
+  from `lib/seoTitle.ts` in new metadata. Situation guide titles are now general
+  (California, or Visalia only where no Visalia combo exists: vacant, water damage, hoarder)
+  so they do not share a title with the Visalia combo pages. Old titles are in the commit.
+  Monterey, Carmel, Marina, Seaside, Salinas got their own hero lines (D1: we buy there).
+  The homepage title is the same as /we-buy-houses/visalia ("We Buy Houses in Visalia, CA |
+  Cash Offer in 24 Hours"); left alone per D2, options given to Dominic.
 - 2026-12-07 SEO audit Task 5 (page): /sell-your-house/code-violations retitled to "Sell a
   House With Code Violations in California" (`metaTitleAbsolute`, no brand, 47 characters).
   Old title: "Code Violations in Visalia? Sell Your House As-Is for Cash". 5 question FAQs added

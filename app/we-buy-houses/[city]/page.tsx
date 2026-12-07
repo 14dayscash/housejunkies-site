@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { weBuyTitle } from "@/lib/seoTitle";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { cities, getCity } from "@/lib/cities";
@@ -37,7 +38,7 @@ export function generateMetadata({ params }: { params: { city: string } }): Meta
   const city = getCity(params.city);
   if (!city) return {};
   return {
-    title: { absolute: `We Buy Houses in ${city.name}, CA | Cash Offer in 24 Hours` },
+    title: weBuyTitle(city.name),
     description: `We Buy Houses ${city.name}, CA for cash, no fees, no repairs. Call ${site.phone}.`,
     alternates: { canonical: `/we-buy-houses/${city.slug}` },
   };

@@ -53,7 +53,7 @@ export const buyPages: BuyPage[] = [
   {
     slug: "commercial-buildings",
     title: "Commercial Buildings for Sale in Visalia, CA",
-    metaTitle: "Commercial Buildings & Property for Sale in Visalia, CA",
+    metaTitle: "Commercial Property for Sale in Visalia, CA",
     metaDescription:
       "Searching for a building or commercial property for sale in Visalia? Talk to a local investment group and brokerage that buys and sells property every week. Call (559) 368-8956.",
     summary:

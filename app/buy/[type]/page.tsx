@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/seoTitle";
 import { buyPages, getBuyPage } from "@/lib/buyPages";
 import { BuyerInquiryForm } from "@/components/BuyerInquiryForm";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -15,7 +16,7 @@ export function generateMetadata({ params }: { params: { type: string } }): Meta
   const page = getBuyPage(params.type);
   if (!page) return {};
   return {
-    title: page.metaTitle,
+    title: pageTitle(page.metaTitle),
     description: page.metaDescription,
     alternates: { canonical: `/buy/${page.slug}` },
   };

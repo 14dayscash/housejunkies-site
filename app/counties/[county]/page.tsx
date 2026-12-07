@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { weBuyTitle } from "@/lib/seoTitle";
 import Link from "next/link";
 import { counties, getCounty, citiesInCounty } from "@/lib/counties";
 import { site } from "@/lib/site";
@@ -24,7 +25,7 @@ export function generateMetadata({ params }: { params: { county: string } }): Me
   const county = getCounty(params.county);
   if (!county) return {};
   return {
-    title: { absolute: `We Buy Houses in ${county.name}, CA | Cash Offer in 24 Hours` },
+    title: weBuyTitle(county.name),
     description: county.description,
     alternates: { canonical: `/counties/${county.slug}` },
   };

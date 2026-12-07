@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 import { PageHero, SectionHeader, ReviewsSection, linkCls } from "@/components/sections/Shared";
 
 export const metadata: Metadata = {
-  title: `About House Junkies | Locally Owned Visalia Home Buyer`,
+  title: { absolute: "About House Junkies | Locally Owned Visalia Home Buyer" },
   description: `Meet the team behind ${site.name}: acquisitions, construction, and brokerage under one roof in Visalia, CA. Ranked #1 in Visalia by SFR Analytics.`,
   alternates: { canonical: "/about" },
 };

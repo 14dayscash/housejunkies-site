@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/seoTitle";
 import Image from "next/image";
 import Link from "next/link";
 import { teamProfiles, getTeamProfile, shortBio } from "@/lib/teamProfiles";
@@ -16,7 +17,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const person = getTeamProfile(params.slug);
   if (!person) return {};
   return {
-    title: `${person.name} - ${person.title} | Visalia, CA`,
+    title: pageTitle(`${person.name}, ${person.title}`),
     description: shortBio(person.bio),
     alternates: { canonical: `/team/${person.slug}` },
   };
