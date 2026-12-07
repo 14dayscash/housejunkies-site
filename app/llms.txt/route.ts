@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { site, companySentence } from "@/lib/site";
 import { cities } from "@/lib/cities";
 import { situations } from "@/lib/situations";
 import { counties } from "@/lib/counties";
@@ -15,6 +15,8 @@ export async function GET() {
   const lines: string[] = [];
 
   lines.push(`# ${site.name}: We Buy Houses for Cash in Visalia and the Central Valley`);
+  lines.push("");
+  lines.push(companySentence);
   lines.push("");
   lines.push(`> ${site.description}`);
   lines.push("");

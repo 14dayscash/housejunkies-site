@@ -231,6 +231,12 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 SEO audit Task 8: Organization `sameAs` in `lib/site.ts` is exactly the 9 audit
+  URLs (BBB, LinkedIn company, YouTube, Instagram, Facebook, Medium, PRLog, F6S, startupa.ge).
+  `parentOrganization` (Ulloa Investment Group) carries `sameAs` to its SFR Analytics page.
+  Dominic's Person `sameAs`: LinkedIn and dominicmcclelland.com. `companySentence` in
+  site.ts (801 W Main St, Ulloa Investment Group, BBB A+, 350+ homes since 2019) is the
+  first line under the llms.txt heading and opens the /about hero paragraph.
 - 2026-12-07 SEO audit Task 7: homepage hero is one <picture> (`HeroBackground` in
   app/page.tsx) so phones skip the desktop photo; same look. The 13 images with no alt were
   the stock aerial photo behind the Situations grid (alt now describes it). Every title is 60

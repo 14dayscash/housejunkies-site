@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, companySentence } from "@/lib/site";
 import { PageHero, SectionHeader, ReviewsSection, linkCls } from "@/components/sections/Shared";
 
 export const metadata: Metadata = {
@@ -69,7 +69,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Us"
         title={`About ${site.name}`}
-        sub={`${site.name} is a locally owned cash home buyer in Visalia and part of ${site.parentOrganization}. We buy houses as-is, fix them with our own licensed construction crew, and sell them through our own brokerage. ${site.stats.yearsInBusiness} years in business and BBB Accredited with an ${site.stats.bbbRating} rating.`}
+        sub={`${companySentence} We are locally owned. We buy houses as-is, fix them with our own licensed construction crew, and sell them through our own brokerage.`}
       />
 
       <section className="border-b border-gray-200 bg-white">

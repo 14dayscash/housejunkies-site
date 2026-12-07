@@ -37,7 +37,7 @@ export function OrganizationJsonLd() {
         closes: "17:00",
       },
     ],
-    parentOrganization: { "@type": "Organization", name: site.parentOrganization },
+    parentOrganization: { "@type": "Organization", name: site.parentOrganization, sameAs: site.parentOrganizationSameAs },
     sameAs: site.sameAs,
   };
 
