@@ -223,6 +223,14 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 
 ## 9. Recent decisions (newest first, keep this updated)
 
+- 2026-12-07 SEO audit Task 2 (first pass): every combo page now has its own section from
+  `lib/comboLocal.ts` (that city's Census numbers chosen per situation, real purchases
+  written out, history line) plus 1 to 2 data FAQs. Titles/H1s match searches ("Sell a Fire
+  Damaged House in Visalia, CA"), all 60 characters or less with the brand. Each situation
+  guide links its Visalia combo with a descriptive anchor. Shared text (scripts/
+  combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
+  whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
+  the shared bulk. Next step waits on Dominic (D3: trim that block, or hand-write more).
 - 2026-12-07 SEO audit Task 1 (health check, `scripts/seo-health.mjs` on a mocked build):
   /we-buy-houses/selma, /wasco and the /we-buy-houses hub plus all 90 combo pages build,
   self-canonical, no noindex, in the sitemap. Combo pages get 7 to 22 internal links

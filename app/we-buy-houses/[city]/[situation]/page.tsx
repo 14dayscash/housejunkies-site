@@ -12,6 +12,7 @@ import {
   isComboSituation,
 } from "@/lib/combos";
 import { newestFirst, propertiesIn } from "@/lib/properties";
+import { buildComboLocal } from "@/lib/comboLocal";
 import { LeadForm } from "@/components/LeadForm";
 import { PropertyCard } from "@/components/PropertyCard";
 import { RichText } from "@/components/RichText";
@@ -19,6 +20,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import {
   CheckList,
   CompareMini,
+  FactList,
   FaqList,
   OfferCard,
   PageHero,
@@ -63,6 +65,9 @@ export default function ComboPage({ params }: { params: { city: string; situatio
   const situation = params.situation;
   const combo = buildCombo(city.slug, situation);
   if (!combo) notFound();
+  // This city's own numbers and purchases for this situation (lib/comboLocal.ts).
+  const local = buildComboLocal(city, situation);
+  const faqs = [...(local?.faqs ?? []), ...combo.faqs];
 
   // Real purchases in this city. For rentals, lead with multi-family buys.
   const all = newestFirst(propertiesIn(city.name));
@@ -107,6 +112,28 @@ export default function ComboPage({ params }: { params: { city: string; situatio
               <RichText text={p} />
             </p>
           ))}
+
+          {local && (
+            <>
+              <h2 className="mt-10 text-2xl font-bold text-brand-black">{local.heading}</h2>
+              {local.paragraphs.map((p, i) => (
+                <p key={i} className="mt-4 leading-relaxed text-gray-600">
+                  <RichText text={p} />
+                </p>
+              ))}
+              <div className="mt-6">
+                <FactList
+                  items={local.facts.map((f) => (
+                    <>
+                      <span className="block text-xs font-semibold text-gray-500">{f.label}</span>
+                      <span className="text-base font-bold text-brand-black">{f.value}</span>
+                    </>
+                  ))}
+                />
+              </div>
+              <Sources items={local.sources} />
+            </>
+          )}
 
           <h2 className="mt-10 text-2xl font-bold text-brand-black">{combo.localHeading}</h2>
           {combo.local.map((p, i) => (
@@ -159,7 +186,7 @@ export default function ComboPage({ params }: { params: { city: string; situatio
       <Section id="faq" narrow>
         <SectionHeader eyebrow="FAQ" title={`${comboLabels[situation]} in ${city.name}: Common Questions`} />
         <div className="mt-10">
-          <FaqList items={combo.faqs} />
+          <FaqList items={faqs} />
         </div>
       </Section>
 

@@ -54,6 +54,14 @@ export type ComboContent = {
   sources: Source[];
 };
 
+// Titles get " | House Junkies" (16 characters) added by the layout. Keep the
+// whole thing at 60 or under: drop ", CA" first if a long city name needs it.
+function fitTitle(title: string, fallback?: string) {
+  if (title.length <= 44) return title;
+  const noState = title.replace(/, CA$/, "");
+  return noState.length <= 44 || !fallback ? noState : fallback;
+}
+
 const rehabTiers =
   "about $35 per square foot for cosmetic work, $45 for heavier cosmetic work, $65 for a full rehab, $90 for a full rehab with fire damage, and up to $135 per square foot for a badly burned house";
 
@@ -112,9 +120,9 @@ export function buildCombo(citySlug: string, situation: ComboSituation): ComboCo
   switch (situation) {
     case "probate":
       return {
-        metaTitle: `Sell an Inherited or Probate House in ${city}, CA`,
+        metaTitle: fitTitle(`Sell an Inherited House in ${city}, CA`),
         metaDescription: `Inherited a house in ${city}? House Junkies buys probate and inherited houses as-is for cash, even full of belongings. Probate in ${c.county} explained.`,
-        h1: `Sell a Probate or Inherited House in ${city}, CA`,
+        h1: `Sell an Inherited or Probate House in ${city}, CA`,
         intro: [
           `If you inherited a house in ${city}, or you are the executor of an estate that owns one, House Junkies can buy it as-is for cash, with the belongings still inside if that is easier. We are based in Visalia, we buy all over ${c.county}, and we have bought, renovated, and resold 350+ homes.`,
           c.marketNote,
@@ -138,9 +146,9 @@ export function buildCombo(citySlug: string, situation: ComboSituation): ComboCo
 
     case "foreclosure":
       return {
-        metaTitle: `Facing Foreclosure in ${city}, CA? Sell Before the Sale`,
+        metaTitle: fitTitle(`Sell a House in Foreclosure in ${city}, CA`),
         metaDescription: `Behind on payments on a ${city} house? See how foreclosure works in ${c.county} and how House Junkies can buy your house for cash before the sale date.`,
-        h1: `Facing Foreclosure in ${city}, CA? Your Options`,
+        h1: `Sell a House in Foreclosure in ${city}, CA`,
         intro: [
           `If you are behind on payments on a ${city} house, you likely have more time and more options than you think. House Junkies, a Visalia company, can buy your house for cash before the sale date. As long as the sale covers what you owe, your loan and the past-due amount are paid off at closing, the foreclosure stops, and any equity left over goes to you.`,
           c.marketNote,
@@ -164,9 +172,9 @@ export function buildCombo(citySlug: string, situation: ComboSituation): ComboCo
 
     case "as-is":
       return {
-        metaTitle: `Sell Your House As-Is in ${city}, CA | No Repairs`,
+        metaTitle: fitTitle(`Sell My House As-Is in ${city}, CA`),
         metaDescription: `Sell your ${city} house as-is for cash. No repairs, no cleaning, no showings. House Junkies buys fixer-uppers and houses that need a full rehab.`,
-        h1: `Sell Your House As-Is in ${city}, CA`,
+        h1: `Sell My House As-Is in ${city}, CA`,
         intro: [
           `No repairs, no cleaning, no showings. House Junkies buys ${city} houses as-is, from small fixer-uppers to houses that need a full gut, and our own licensed crew, House Junkies Construction (CA LIC#1077593), does the work after we close.`,
           c.marketNote,
@@ -190,9 +198,9 @@ export function buildCombo(citySlug: string, situation: ComboSituation): ComboCo
 
     case "fire-damage":
       return {
-        metaTitle: `Sell a Fire-Damaged House in ${city}, CA`,
+        metaTitle: fitTitle(`Sell a Fire Damaged House in ${city}, CA`),
         metaDescription: `Had a house fire in ${city}? House Junkies buys fire-damaged houses as-is, with or without an open insurance claim. Our own licensed crew does the rebuild.`,
-        h1: `Sell a Fire-Damaged House in ${city}, CA`,
+        h1: `Sell a Fire Damaged House in ${city}, CA`,
         intro: [
           `A house fire changes what a house is worth and what it costs to fix. House Junkies buys fire-damaged houses in ${city} as-is, with or without an open insurance claim, and our own licensed crew, House Junkies Construction (CA LIC#1077593), does the rebuild after we close.`,
           c.marketNote,
@@ -218,9 +226,9 @@ export function buildCombo(citySlug: string, situation: ComboSituation): ComboCo
 
     case "with-tenants":
       return {
-        metaTitle: `Sell a Rental With Tenants in ${city}, CA`,
+        metaTitle: fitTitle(`Sell a House With Tenants in ${city}, CA`),
         metaDescription: `Tired of being a landlord in ${city}? House Junkies buys rentals, duplexes, and small multi-family properties with tenants in place, as-is, for cash.`,
-        h1: `Sell a Rental Property With Tenants in ${city}, CA`,
+        h1: `Sell a House or Rental With Tenants in ${city}, CA`,
         intro: [
           `Tired of being a landlord in ${city}? House Junkies buys occupied rentals, from single family houses to duplexes and small multi-family buildings, with the tenants still in place. No evictions, no repairs, and no showings that disrupt your tenants for months.`,
           c.marketNote,
@@ -245,7 +253,7 @@ export function buildCombo(citySlug: string, situation: ComboSituation): ComboCo
 
     case "code-violations":
       return {
-        metaTitle: `Sell a House With Code Violations in ${city}, CA`,
+        metaTitle: fitTitle(`Sell a House With Code Violations in ${city}, CA`, `Code Violations in ${city}? Sell As-Is`),
         metaDescription: `Got a code violation or city notice on a ${city} house? House Junkies buys houses with open violations as-is. See who handles code enforcement in ${city}.`,
         h1: `Sell a House With Code Violations in ${city}, CA`,
         intro: [

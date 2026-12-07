@@ -24,6 +24,17 @@ import { RichText } from "@/components/RichText";
 import { comboCitySlugs, isComboSituation } from "@/lib/combos";
 import { site } from "@/lib/site";
 
+// Descriptive links from each guide to its matching Visalia page (SEO audit Dec 2026).
+const visaliaCombo: Record<string, { href: string; anchor: string }> = {
+  probate: { href: "/we-buy-houses/visalia/probate", anchor: "selling a probate house in Visalia" },
+  "inherited-property": { href: "/we-buy-houses/visalia/probate", anchor: "selling an inherited house in Visalia" },
+  foreclosure: { href: "/we-buy-houses/visalia/foreclosure", anchor: "selling a house in foreclosure in Visalia" },
+  "as-is": { href: "/we-buy-houses/visalia/as-is", anchor: "selling a house as-is in Visalia" },
+  "fire-damage": { href: "/we-buy-houses/visalia/fire-damage", anchor: "selling a fire damaged house in Visalia" },
+  "with-tenants": { href: "/we-buy-houses/visalia/with-tenants", anchor: "selling a house with tenants in Visalia" },
+  "code-violations": { href: "/we-buy-houses/visalia/code-violations", anchor: "selling a house with code violations in Visalia" },
+};
+
 export function generateStaticParams() {
   return situations.map((s) => ({ situation: s.slug }));
 }
@@ -89,6 +100,16 @@ export default function SituationPage({ params }: { params: { situation: string 
               ))}
               <Sources items={situation.localSection.sources ?? []} />
             </>
+          )}
+
+          {visaliaCombo[situation.slug] && (
+            <p className="mt-6 leading-relaxed text-gray-600">
+              Selling in Visalia? See our page on{" "}
+              <Link href={visaliaCombo[situation.slug].href} className={linkCls}>
+                {visaliaCombo[situation.slug].anchor}
+              </Link>
+              , with Visalia home values, the local offices that handle it, and houses we have bought there.
+            </p>
           )}
 
           <p className="mt-10 text-sm text-gray-500">
