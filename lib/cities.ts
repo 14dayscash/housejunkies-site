@@ -19,7 +19,11 @@ export type CityData = {
   quickFacts: string[]; // 5 short, real, locally-relevant facts
   featured?: boolean; // top 12 by population, used to trim the nav dropdown/menu
   // City-specific sections whose H2s match how sellers search ("We Buy Houses in X").
-  searchSections?: { heading: string; paragraphs: string[] }[];
+  searchSections?: {
+    heading: string;
+    paragraphs: string[];
+    subsections?: { heading: string; paragraphs: string[] }[]; // rendered as H3s
+  }[];
   nearby?: string[]; // city slugs listed first under "We Also Buy Houses Near"
 };
 
@@ -47,7 +51,7 @@ export const cities: CityData[] = [
       {
         heading: "Why Visalia Sellers Work With a Local Buyer",
         paragraphs: [
-          "House Junkies is headquartered at 801 W Main Street in Visalia, so when you call, you are talking to people who work a few minutes from your house, not a call center in another state. We have bought, renovated, and resold 350+ homes, and according to SFR Analytics we are the #1 investment group in Visalia by transaction volume ($16.0M across 110 deals). That track record is public, and it is the reason we can make an offer quickly without a long approval chain.",
+          "House Junkies is headquartered at 801 W Main Street in Visalia, so when you call, you are talking to people who work a few minutes from your house, not a call center in another state. We have bought, renovated, and resold 350+ homes, and according to [SFR Analytics](https://sfranalytics.com/investors/ca/visalia-ca) we are the #1 investment group in Visalia by transaction volume ($16.0M across 110 deals). That track record is public, and it is the reason we can make an offer quickly without a long approval chain.",
           "Because the same group also owns House Junkies Construction (CA LIC#1077593) and Legacy Real Estate, we can look at your house the way a contractor and a broker would. We know what the repairs will cost, and we know what the finished house will sell for. That is how we price a cash offer on a Visalia home that needs work, instead of leaving the rehab math to a retail buyer who will use it to negotiate you down.",
         ],
       },
@@ -65,6 +69,59 @@ export const cities: CityData[] = [
           "If listing would actually net you more, we will say so. We own a brokerage, so we can tell you what your house would list for and what we would pay off-market in the same conversation. You can see the formula behind our numbers on our offer calculation page, and you can read what other Visalia sellers say on our reviews page.",
         ],
       },
+    ],
+    searchSections: [
+      {
+        "heading": "Sell My House for Cash in Visalia",
+        "paragraphs": [
+          "Visalia is our home market. The Census counted 141,384 people here in 2020 and estimates 146,541 by July 2025, and the median home value is $371,500. About 61% of homes are lived in by their owners, and the rest are rentals.",
+          "When you sell your Visalia house to us for cash, we walk the house, you get a written offer within 24 hours, and most sales close in about 14 days at a local title company. Ulloa Investment Group funds every deal in-house, so there is no bank approval to wait on. We pay the closing costs and there is no commission. Here is how that works for the situations Visalia sellers call us about most."
+        ],
+        "subsections": [
+          {
+            "heading": "Sell an Inherited House in Visalia",
+            "paragraphs": [
+              "Probate for a Visalia house runs through Tulare County Superior Court, and it can take months before the estate is allowed to sell. We buy inherited houses as they sit, full of belongings or not, and we work with the executor and the estate's attorney on timing. See [selling an inherited or probate house in Visalia](/we-buy-houses/visalia/probate) for the local steps."
+            ]
+          },
+          {
+            "heading": "Sell a Water Damaged House in Visalia",
+            "paragraphs": [
+              "A burst pipe, a slab leak, or an old roof can leave a house with soaked floors, mold, or both, and most buyers' lenders will not finance it that way. We buy water damaged houses as-is, so you do not have to dry it out or open up the walls first. Our [water damage guide](/sell-your-house/water-damage) covers what to disclose and what repairs usually cost."
+            ]
+          },
+          {
+            "heading": "Sell a Fire Damaged House in Visalia",
+            "paragraphs": [
+              "Rebuilding after a fire in Visalia means plans, City building permits, and inspections before anyone can live there again. We buy fire damaged houses as they are, with or without an open insurance claim, and our own licensed crew handles the rebuild. See [selling a fire damaged house in Visalia](/we-buy-houses/visalia/fire-damage)."
+            ]
+          },
+          {
+            "heading": "Sell a Vacant House in Visalia",
+            "paragraphs": [
+              "An empty house still costs you taxes, insurance, and upkeep. In Visalia, an unsafe building or a pool that is not secured or kept up can also bring a notice from the City's Neighborhood Preservation Division. We buy vacant houses whether they sat empty for a month or for years. See our guide to [selling a vacant house](/sell-your-house/vacant)."
+            ]
+          },
+          {
+            "heading": "Sell a House With Tenants in Visalia",
+            "paragraphs": [
+              "About 39% of Visalia homes are rented, so we buy a lot of rentals. We can buy with the tenant still living there, so you do not have to serve notices or wait out an eviction before you sell. See [selling a house with tenants in Visalia](/we-buy-houses/visalia/with-tenants)."
+            ]
+          },
+          {
+            "heading": "Sell a House With Code Violations in Visalia",
+            "paragraphs": [
+              "Code cases inside Visalia city limits are handled by the City's Neighborhood Preservation Division, (559) 713-4534. Owners get 60 working days to appeal a notice of correction. We buy houses with an open case and take over the fixes after closing. See [selling a house with code violations in Visalia](/we-buy-houses/visalia/code-violations)."
+            ]
+          },
+          {
+            "heading": "Sell My House As-Is in Visalia",
+            "paragraphs": [
+              "As-is means you do not fix anything, clean anything, or wait on a buyer's inspection. We price the repairs using what our own crew, House Junkies Construction, actually pays to do the work, then make the offer. See [selling a house as-is in Visalia](/we-buy-houses/visalia/as-is) and [how we calculate your offer](/how-we-calculate-your-offer)."
+            ]
+          }
+        ]
+      }
     ],
   },
   {
@@ -134,6 +191,28 @@ export const cities: CityData[] = [
       "Fresno State (California State University, Fresno) is a major anchor for the city's northeast side.",
       "Woodward Park, one of the largest parks in Fresno, includes the Shinzen Japanese Garden.",
       "Fresno sits at the crossroads of Highway 99 and Highway 41, making it the transportation hub of the Valley.",
+    ],
+    searchSections: [
+      {
+        "heading": "Sell My House for Cash in Fresno",
+        "paragraphs": [
+          "Fresno is the biggest city we buy in, 542,107 people in the 2020 Census across 115 square miles, with a median home value of $374,800. It is also about half rentals: only 50.1% of homes are lived in by their owners. We buy houses in every part of the city for cash, with a written offer within 24 hours and no commission."
+        ],
+        "subsections": [
+          {
+            "heading": "Sell My House As-Is in Fresno",
+            "paragraphs": [
+              "Selling as-is means no repairs, no cleaning out, and no lender inspection holding up the sale. We price the work in using our own crew's costs and buy the house the way it is. See [selling a house as-is in Fresno](/we-buy-houses/fresno/as-is) for Fresno numbers and the local offices that matter."
+            ]
+          },
+          {
+            "heading": "Sell a Hoarder House in Fresno",
+            "paragraphs": [
+              "A house packed with belongings can be overwhelming, and if it starts to look unsafe it can draw the City of Fresno's Code Enforcement team, which handles blight and substandard buildings. You do not have to clear it out. We buy hoarder houses with everything still inside and handle the cleanout ourselves after closing. Our [hoarder house guide](/sell-your-house/hoarder-house) explains how it works."
+            ]
+          }
+        ]
+      }
     ],
   },
   {

@@ -193,6 +193,16 @@ export default function CityPage({ params }: { params: { city: string } }) {
                   <RichText text={para} />
                 </p>
               ))}
+              {block.subsections?.map((sub) => (
+                <div key={sub.heading} className="mt-8">
+                  <h3 className="text-xl font-bold text-brand-black">{sub.heading}</h3>
+                  {sub.paragraphs.map((para, i) => (
+                    <p key={i} className="mt-3 leading-relaxed text-gray-600">
+                      <RichText text={para} />
+                    </p>
+                  ))}
+                </div>
+              ))}
             </div>
           ))}
         </Section>
@@ -226,7 +236,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
             }
           />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {recent.slice(0, 6).map((p) => (
+            {recent.map((p) => (
               <li key={p.slug}>
                 <PropertyCard p={p} />
               </li>

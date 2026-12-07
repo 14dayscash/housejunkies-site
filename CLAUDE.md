@@ -231,6 +231,16 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 SEO audit Task 4: Visalia page has a "Sell My House for Cash in Visalia" H2 with
+  H3s for inherited, water damage, fire damage, vacant, tenants, code violations and as-is, each
+  linking its Visalia combo page or guide (`searchSections[].subsections` in `lib/cities.ts`).
+  The other three searches were already covered (title "We Buy Houses in Visalia", H2 "Sell My
+  House Fast in Visalia, CA, As-Is"). City pages now show every purchase in that city (no
+  6-card cap). The SFR Analytics line links to sfranalytics.com/investors/ca/visalia-ca.
+  Anchors to the Visalia page: "We Buy Houses in Visalia" on every situation guide and the
+  homepage Cities section, "Sell My House Fast in Visalia" on every blog post. Fresno got
+  "Sell My House for Cash in Fresno" (H2) with "Sell My House As-Is in Fresno" and "Sell a
+  Hoarder House in Fresno" (H3s).
 - 2026-12-07 SEO audit Task 3 (edge-of-page-1 towns: Porterville, Reedley, Kingsburg, Dinuba,
   Springville, Sanger, Livingston, Chowchilla, Lemoore, Corcoran, Merced, Madera): each has its
   own hero line and a `searchSections` block in `lib/cities.ts` with H2s matching the Search
@@ -427,8 +437,8 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 - No official code enforcement source found yet for Clovis, Exeter, Lindsay, Delano,
   or county code agencies for Kings, Merced, Madera. Those pages use general wording.
 - City pages: every city now has a Census data section and, for 29 of them, "about"
-  history lines. Still to do: "about" lines for the other 34 cities, unique hero
-  descriptions (59 of 63 still share one), and real purchases once Dominic adds them.
+  history lines. Still to do: "about" lines for the other 25 cities, unique hero
+  descriptions (47 of 63 still share one; the 12 Task 3 towns are done), and real purchases once Dominic adds them.
 - Request indexing in Search Console for the top pages, and click "Validate fix" on
   the 11 duplicate pages after the next deploy. Re-pull Search Console Oct 29, Nov 12.
 - Next waves under the new strategy: city + situation pages for all 63 cities,

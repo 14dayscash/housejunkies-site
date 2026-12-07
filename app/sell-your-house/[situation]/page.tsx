@@ -203,7 +203,7 @@ export default function SituationPage({ params }: { params: { situation: string 
         <div className="mt-8 text-center text-sm text-gray-600">
           Based in Visalia?{" "}
           <Link href="/we-buy-houses/visalia" className={linkCls}>
-            See How We Buy Houses in Visalia, CA →
+            We Buy Houses in Visalia →
           </Link>
         </div>
       </Section>

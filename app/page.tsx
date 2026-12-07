@@ -308,6 +308,10 @@ export default function HomePage() {
           <CountyGrid />
         </div>
         <div className="mt-8 text-center">
+          <Link href="/we-buy-houses/visalia" className="text-sm font-semibold text-brand-yellow-dark hover:underline">
+            We Buy Houses in Visalia →
+          </Link>
+          <span className="mx-3 text-gray-300">|</span>
           <Link href="/we-buy-houses" className="text-sm font-semibold text-brand-yellow-dark hover:underline">
             Browse Every County and City We Serve →
           </Link>

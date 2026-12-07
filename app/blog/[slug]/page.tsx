@@ -139,9 +139,14 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </Link>
           ))}
         </div>
-        <Link href="/we-buy-houses" className="mt-3 inline-block text-sm font-semibold text-brand-yellow-dark hover:underline">
-          See Every City We Serve →
-        </Link>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+          <Link href="/we-buy-houses/visalia" className="text-sm font-semibold text-brand-yellow-dark hover:underline">
+            Sell My House Fast in Visalia →
+          </Link>
+          <Link href="/we-buy-houses" className="text-sm font-semibold text-brand-yellow-dark hover:underline">
+            See Every City We Serve →
+          </Link>
+        </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-12">
