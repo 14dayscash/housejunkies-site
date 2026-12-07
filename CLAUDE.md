@@ -214,12 +214,19 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 
 ## 8. Measurement
 
-- Search Console baseline (Sept 18 to Oct 13, 2026): 961 impressions, 25 clicks,
-  2.6% CTR. Brand queries fine ("house junkies inc" about #2). No non-brand clicks yet.
-- Re-pull on **Oct 29** and **Nov 12**. Watch: the 4 situation pages
-  (code-violations, vacant, foreclosure, fire-damage), the Visalia page, the
-  "abel ulloa" query, the 90 combo pages, and the homepage title test (started Oct 8).
-  Judge by impressions trend, not average position.
+- **Current baseline (SEO audit, Nov 7 to Dec 4, 2026, United States only): 32 clicks,
+  2,569 impressions.** Always filter Country = United States: 14 of 46 clicks in that
+  window came from Ghana at position 1.0, which is noise. Weekly impressions roughly
+  doubled the week of Nov 14 (806, 785, 880 vs 240 to 392 before). The homepage carries
+  the site (34 of 48 page clicks, #6.2).
+- Old baseline (Sept 18 to Oct 13, 2026, all countries): 961 impressions, 25 clicks.
+- **Next pulls: Dec 20 and Jan 3, filtered to the US.** Watch: the 12 Task 3 town pages
+  (Porterville, Reedley, Kingsburg, Dinuba, Springville, Sanger, Livingston, Chowchilla,
+  Lemoore, Corcoran, Merced, Madera), the Visalia and Fresno pages, the code violations
+  page (new title), the 90 combo pages (do any show up yet?), the probate blog post, and
+  the guide titles changed in Task 7. Judge by impressions trend, not average position.
+- Leads: since Dec 7 every lead saves its landing page, referrer and UTM tags (Task 9), so
+  the next audit can count sellers per page, not just clicks.
 
 ## 9. Recent decisions (newest first, keep this updated)
 
@@ -468,12 +475,29 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 - City pages: every city now has a Census data section and, for 29 of them, "about"
   history lines. Still to do: "about" lines for the other 25 cities, unique hero
   descriptions (47 of 63 still share one; the 12 Task 3 towns are done), and real purchases once Dominic adds them.
-- Request indexing in Search Console for the top pages, and click "Validate fix" on
-  the 11 duplicate pages after the next deploy. Re-pull Search Console Oct 29, Nov 12.
+- Request indexing in Search Console for the pages changed in the Dec 2026 audit (Visalia,
+  Fresno, the 12 Task 3 towns, code violations, the Visalia combos).
 - Next waves under the new strategy: city + situation pages for all 63 cities,
   keyword variants, ZIP and neighborhood pages, then the big blog batch.
 - Internal link block (links to the pages Google has not crawled yet) on the homepage
   and footer. Explained to Dominic, waiting on his yes.
+- SEO audit Dec 2026, waiting on Dominic:
+  - Blog drafts on `blog-drafts` (not live): code violations, water damage and mold,
+    hoarder house, probate timeline, plus the older probate cost draft. Each goes live only
+    on his "post". The timeline post links the probate cost post, so post both together.
+  - Update to the live probate post (2 question FAQs + guide links) is on `blog-drafts`,
+    waiting for "push".
+  - D2 homepage title: 2 options given, he picks. The homepage title currently matches the
+    Visalia page title exactly.
+  - Combo pages are still about 61% shared text vs the 40% target. Next step is hand-written
+    copy per page, Visalia first, if he wants it.
+  - The disclosure form (TDS, Civil Code 1102.6) item wording used on the code violations
+    page FAQ and draft could not be fetched to recheck (sites blocked); confirm before posting.
+  - 0 leads and 0 contact messages in the current Supabase project since Nov 24. Submit one
+    test lead on the live site and check it lands in `leads` (if not, check the Vercel
+    SUPABASE_SERVICE_ROLE_KEY matches project eivcvkobsaamefnsqyfc).
+  - Off-site work from the audit (backlinks, Clever / HomeLight listings, spam link
+    disavow, reviews) is his, not code.
 - Blog content push (Dominic plans a big batch). Review push on the Google
   Business Profile. Listing-site and directory mentions.
 - Better property photos to replace some current ones (921 S Cottage St first).
