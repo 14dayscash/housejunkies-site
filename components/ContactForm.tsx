@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AddressInput } from "./AddressInput";
+import { getAttribution } from "@/lib/attribution";
 import { notifyWeb3Forms } from "@/lib/web3forms";
 
 // Same field set as LeadForm: First Name, Last Name, Phone, Email, Property
@@ -21,6 +22,7 @@ export function ContactForm() {
       phone: form.get("phone"),
       email: form.get("email"),
       property_address: form.get("property_address"),
+      ...getAttribution(),
     };
     try {
       const res = await fetch("/api/contact", {

@@ -231,6 +231,14 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 SEO audit Task 9: every lead and contact message now saves the visitor's first
+  landing page, outside referrer, and utm_source / utm_medium / utm_campaign
+  (`lib/attribution.ts`, captured once per browser by `AttributionTracker` in the layout;
+  LeadForm and ContactForm send it to the API routes and the Web3Forms email). HeroOfferForm
+  hands off to /get-offer, whose LeadForm carries it. DB: `supabase/leads_attribution.sql`
+  (nullable columns on leads and contact_messages, applied 2026-12-07). Lead count: the
+  current Supabase project (live since 2026-11-24) has 0 leads and 0 contact messages, and
+  the old project's data is not reachable, so there are no weekly counts since Sept 18.
 - 2026-12-07 SEO audit Task 8: Organization `sameAs` in `lib/site.ts` is exactly the 9 audit
   URLs (BBB, LinkedIn company, YouTube, Instagram, Facebook, Medium, PRLog, F6S, startupa.ge).
   `parentOrganization` (Ulloa Investment Group) carries `sameAs` to its SFR Analytics page.

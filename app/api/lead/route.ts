@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase";
 
+// Optional tracking fields from the browser: plain short strings or null.
+const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 500) : null);
+
 export async function POST(req: NextRequest) {
   const body = await req.json();
   const { full_name, phone, email, property_address, description, source_page } = body;
@@ -17,6 +20,11 @@ export async function POST(req: NextRequest) {
     property_address,
     notes: description,
     source_page,
+    landing_page: str(body.landing_page),
+    referrer: str(body.referrer),
+    utm_source: str(body.utm_source),
+    utm_medium: str(body.utm_medium),
+    utm_campaign: str(body.utm_campaign),
   });
 
   if (error) {

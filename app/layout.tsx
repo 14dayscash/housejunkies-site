@@ -1,3 +1,4 @@
+import { AttributionTracker } from "@/components/AttributionTracker";
 import type { Metadata } from "next";
 import { Archivo, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HideOnInternal>
           <StickyTop />
         </HideOnInternal>
+        <AttributionTracker />
         <main className="flex-1">{children}</main>
         <HideOnInternal>
           <Footer />
