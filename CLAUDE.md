@@ -231,6 +231,11 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 SEO audit Task 5 (page): /sell-your-house/code-violations retitled to "Sell a
+  House With Code Violations in California" (`metaTitleAbsolute`, no brand, 47 characters).
+  Old title: "Code Violations in Visalia? Sell Your House As-Is for Cash". 5 question FAQs added
+  (can you sell, to a cash buyer, fix before selling in CA, who pays, open case after sale),
+  replacing the old "Do I have to fix" FAQ. The blog draft is on `blog-drafts`.
 - 2026-12-07 SEO audit Task 4: Visalia page has a "Sell My House for Cash in Visalia" H2 with
   H3s for inherited, water damage, fire damage, vacant, tenants, code violations and as-is, each
   linking its Visalia combo page or guide (`searchSections[].subsections` in `lib/cities.ts`).

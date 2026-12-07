@@ -43,7 +43,7 @@ export function generateMetadata({ params }: { params: { situation: string } }):
   const situation = getSituation(params.situation);
   if (!situation) return {};
   return {
-    title: situation.metaTitle,
+    title: situation.metaTitleAbsolute ? { absolute: situation.metaTitle } : situation.metaTitle,
     description: `${situation.metaDescription} Call ${site.phone}.`,
     alternates: { canonical: `/sell-your-house/${situation.slug}` },
   };
