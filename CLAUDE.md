@@ -223,6 +223,11 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 
 ## 9. Recent decisions (newest first, keep this updated)
 
+- 2026-12-07 SEO audit Task 1 (health check, `scripts/seo-health.mjs` on a mocked build):
+  /we-buy-houses/selma, /wasco and the /we-buy-houses hub plus all 90 combo pages build,
+  self-canonical, no noindex, in the sitemap. Combo pages get 7 to 22 internal links
+  (median 15; Madera and Merced lowest at 7). Every city page links all 6 of its combos.
+  Nothing needed fixing; their drop in Search Console is not a technical problem.
 - 2026-12-04: Partner page moved to `/partner` (`app/partner/page.tsx`, self-canonical,
   sitemap). Header Partner button, footer, contact, llms.txt, site map diagram and blog
   link all point there. `/partners` and the old `/partners/agents` 308-redirect to
