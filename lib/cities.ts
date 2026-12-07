@@ -18,6 +18,9 @@ export type CityData = {
   marketNote: string; // one real, sourced fact about the local housing market
   quickFacts: string[]; // 5 short, real, locally-relevant facts
   featured?: boolean; // top 12 by population, used to trim the nav dropdown/menu
+  // City-specific sections whose H2s match how sellers search ("We Buy Houses in X").
+  searchSections?: { heading: string; paragraphs: string[] }[];
+  nearby?: string[]; // city slugs listed first under "We Also Buy Houses Near"
 };
 
 export const cities: CityData[] = [
@@ -92,8 +95,7 @@ export const cities: CityData[] = [
     zipCodes: ["93257", "93258"],
     neighborhoods: ["Downtown Porterville", "West Porterville", "East Porterville"],
     population: "62,623",
-    description:
-      "Get a fair cash offer for your Porterville home. We buy houses in any condition and close on your timeline.",
+    description: "We buy houses for cash in Porterville, the largest city on Tulare County's east side. Older homes, rentals, inherited houses, any condition, with a written offer within 24 hours.",
     marketNote:
       "Porterville is the largest city in Tulare County's east side, closer to the Sierra foothills, with a mix of agricultural-adjacent properties and in-town housing.",
     quickFacts: [
@@ -103,6 +105,16 @@ export const cities: CityData[] = [
       "Porterville's economy leans heavily on citrus and other agriculture, similar to much of the county.",
       "The Tule River runs through the city, feeding into Lake Success just east of town.",
     ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Porterville",
+        "paragraphs": [
+          "Porterville houses are worth far less on paper than most of California. The Census puts the median home value at $285,700, against $734,700 statewide, and only about 54% of homes are lived in by their owners, so close to half are rentals. That is why so many Porterville calls we get are about older rentals, inherited houses, and homes that need more work than a buyer's lender will allow.",
+          "We buy those houses as they sit, in 93257 and 93258, from Downtown to East and West Porterville and out on the county roads. Several of our recent purchases are right here in Porterville (you can see them below, with what we paid). If your house has a problem attached, start with [selling an inherited house in Porterville](/we-buy-houses/porterville/probate), [selling a Porterville house as-is](/we-buy-houses/porterville/as-is), or [selling with tenants in Porterville](/we-buy-houses/porterville/with-tenants)."
+        ]
+      }
+    ],
+    nearby: ["springville"],
   },
   {
     slug: "fresno",
@@ -131,8 +143,7 @@ export const cities: CityData[] = [
     zipCodes: ["93618"],
     neighborhoods: ["Downtown Dinuba", "Alta District"],
     population: "24,563",
-    description:
-      "We buy houses fast for cash in Dinuba, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Dinuba, in town and on the county roads around it. Any condition, no repairs, no fees, and you choose the closing date.",
     marketNote:
       "Dinuba, nicknamed \"Raisin City\" for its agricultural roots, is one of Tulare County's larger cities by population, incorporated in 1906 with a housing stock that reflects that long history.",
     quickFacts: [
@@ -141,6 +152,15 @@ export const cities: CityData[] = [
       "The Alta District Museum, housed in a restored railroad station, covers Dinuba's local history.",
       "Dinuba sits along Highway 201, connecting it to both Visalia and Reedley.",
       "Agriculture and food processing remain the backbone of the local economy.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Dinuba",
+        "paragraphs": [
+          "Dinuba has been a city since 1906, and many of its houses are old enough to show it. The Census puts the median home value at $275,000, about $460,000 below the California median, and households here are large, 3.76 people on average.",
+          "We buy in-town houses in 93618 and rural properties outside city limits too. One of our recent purchases is a 3 bedroom, 2,347 square foot house on Road 56 (it is shown below with what we paid). If you are dealing with a problem property, see [selling an inherited house in Dinuba](/we-buy-houses/dinuba/probate) or [selling a Dinuba house with code violations](/we-buy-houses/dinuba/code-violations)."
+        ]
+      }
     ],
   },
   {
@@ -248,7 +268,7 @@ export const cities: CityData[] = [
     zipCodes: ["93245", "93246"],
     neighborhoods: ["Downtown Lemoore"],
     population: "27,038",
-    description: "We buy houses fast for cash in Lemoore, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Lemoore, home of Naval Air Station Lemoore. Rentals, inherited homes, houses you need to sell before a move, any condition, no fees.",
     marketNote: "Lemoore is home to Naval Air Station Lemoore, a major Navy jet base that anchors a meaningful share of the local economy and housing demand.",
     quickFacts: [
       "Lemoore was incorporated in 1900 and sits about 7 miles west-southwest of Hanford.",
@@ -256,6 +276,15 @@ export const cities: CityData[] = [
       "The city is part of the Hanford-Corcoran Metropolitan Statistical Area.",
       "Lemoore's population has grown steadily, roughly doubling since the 1990 Census.",
       "Agriculture and the naval base together make up the backbone of the local economy.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Lemoore",
+        "paragraphs": [
+          "Lemoore has a lot of renters for a Valley town. Only about 52% of homes are lived in by their owners, and the Census median rent is $1,555 a month, higher than Hanford ($1,309) or Corcoran ($1,160). The city is also home to Naval Air Station Lemoore.",
+          "If you are a landlord ready to sell a rental, with or without the tenant in place, or you have orders and need to sell before you move, we buy houses in 93245 for cash and close on your timeline. See [selling a house with tenants in Lemoore](/we-buy-houses/lemoore/with-tenants) or [selling a Lemoore house in foreclosure](/we-buy-houses/lemoore/foreclosure)."
+        ]
+      }
     ],
   },
   {
@@ -265,7 +294,7 @@ export const cities: CityData[] = [
     zipCodes: ["93212"],
     neighborhoods: ["Downtown Corcoran"],
     population: "22,339",
-    description: "We buy houses fast for cash in Corcoran, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Corcoran, in western Kings County. Older homes, rentals, inherited houses, any condition, no repairs, no fees.",
     marketNote: "Corcoran is served by Amtrak, one of the few smaller Central Valley cities with a direct passenger rail stop.",
     quickFacts: [
       "Corcoran sits in western Kings County, in the heart of cotton and row-crop farm country.",
@@ -273,6 +302,15 @@ export const cities: CityData[] = [
       "Amtrak trains stop directly in Corcoran, unusual for a city this size.",
       "Corcoran's population has grown significantly since 1990, more than doubling.",
       "The local economy leans heavily on agriculture and correctional-facility employment.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Corcoran",
+        "paragraphs": [
+          "Corcoran has some of the most affordable houses we buy. The Census median home value is $236,100, about a third of the California median. On a house worth that much, a 5 to 6% listing commission plus repairs can eat a big share of what you walk away with.",
+          "We buy in 93212 as-is, pay the closing costs, and charge no commission, and we show you the math so you can compare it with listing. We also buy in [Hanford](/we-buy-houses/hanford) and [Lemoore](/we-buy-houses/lemoore)."
+        ]
+      }
     ],
   },
   {
@@ -318,7 +356,7 @@ export const cities: CityData[] = [
     zipCodes: ["93657"],
     neighborhoods: ["Downtown Sanger"],
     population: "26,617",
-    description: "We buy houses fast for cash in Sanger, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Sanger, east of Fresno on the road to Kings Canyon. Any condition, no repairs, no commissions, and a written offer within 24 hours.",
     marketNote: "Sanger calls itself the \"Christmas Tree Lane City\" and sits along the route many Fresno-area residents take toward Kings Canyon National Park.",
     quickFacts: [
       "Sanger is located about 15 miles east of Fresno, closer to the Sierra Nevada foothills.",
@@ -326,6 +364,22 @@ export const cities: CityData[] = [
       "Sanger has grown from about 16,800 residents in 1990 to nearly 27,000 today.",
       "It sits along the route toward Kings Canyon and Sequoia National Parks from the Fresno area.",
       "Sanger has its own school district and a small, walkable historic downtown.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Sanger, CA",
+        "paragraphs": [
+          "About 64% of Sanger homes are lived in by their owners, and the Census puts the median home value at $364,800, roughly half the California median. That is why a $20,000 or $40,000 repair bill hits a Sanger seller harder than it would on the coast.",
+          "If your house in 93657 needs a roof, plumbing, or a full cleanout, we price that work into the offer and buy it as-is, so you do not have to pay for repairs first."
+        ]
+      },
+      {
+        "heading": "Sell Your House for Cash in Sanger",
+        "paragraphs": [
+          "A cash sale in Sanger works the same way it does in Visalia, where our office is: you call or fill out the form, we walk the house, and you get a written offer within 24 hours. Most of our sales close in 14 days, and we can close in as few as 7 when the title is clean, though that is rare.",
+          "We pay the closing costs and there is no commission. See [how we calculate your offer](/how-we-calculate-your-offer) for the exact math."
+        ]
+      }
     ],
   },
   {
@@ -352,7 +406,7 @@ export const cities: CityData[] = [
     zipCodes: ["93654"],
     neighborhoods: ["Downtown Reedley"],
     population: "25,227",
-    description: "We buy houses fast for cash in Reedley, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Reedley, the Kings River town in southeastern Fresno County. Any condition, no repairs, no commissions, and you choose the closing date.",
     marketNote: "Reedley sits along the Kings River and is home to Reedley College, a community college serving the surrounding farm towns.",
     quickFacts: [
       "Reedley is situated on the Kings River in southeastern Fresno County.",
@@ -360,6 +414,22 @@ export const cities: CityData[] = [
       "The city's population has grown from about 16,000 in 1990 to over 25,000.",
       "Fruit farming, particularly stone fruit and citrus, is central to Reedley's economy.",
       "Reedley calls itself the \"World's Fruit Basket\" for its concentration of orchards.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Reedley",
+        "paragraphs": [
+          "Reedley grew from 25,227 people in the 2020 Census to an estimated 26,982 by July 2025, on only 5.51 square miles of land, so houses sit close together and older homes near downtown share fences with newer ones. The median home value is $334,800, and about 56% of homes are lived in by their owners.",
+          "If you own one of those older houses, a rental, or a house you inherited in 93654, we will make a cash offer on it as it sits. No cleaning out, no repairs, no showings."
+        ]
+      },
+      {
+        "heading": "Sell Your House for Cash in Reedley",
+        "paragraphs": [
+          "A cash sale means there is no lender on the buyer's side, so there is no appraisal and no list of repairs a bank wants finished before closing. Ulloa Investment Group funds every deal in-house, we pay the closing costs, and you get a written offer within 24 hours of the walkthrough.",
+          "If your Reedley house is in good shape and you have time to wait, we will tell you plainly that listing it will likely net you more. Our sister brokerage, Legacy Real Estate, can list it for you, and you can compare both numbers side by side on our [cash vs listing page](/compare)."
+        ]
+      }
     ],
   },
   {
@@ -449,6 +519,7 @@ export const cities: CityData[] = [
       "The city is about a 20 minute drive from Visalia and a similar distance from Porterville.",
       "Lindsay's population has grown modestly over the past two decades, staying centered on agricultural employment.",
     ],
+    nearby: ["springville"],
   },
   {
     slug: "woodlake",
@@ -508,7 +579,7 @@ export const cities: CityData[] = [
     zipCodes: ["93265"],
     neighborhoods: ["Downtown Springville"],
     population: "967",
-    description: "We buy houses fast for cash in Springville, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Springville, up the Tule River in the foothills east of Porterville. Rural homes, older houses, any condition, no repairs, no fees.",
     marketNote: "Springville sits in the Sierra Nevada foothills east of Porterville, closer to the mountains than most Tulare County communities.",
     quickFacts: [
       "Springville is an unincorporated foothill community east of Porterville, along the Tule River.",
@@ -516,6 +587,15 @@ export const cities: CityData[] = [
       "Springville's elevation and setting make it noticeably cooler than the Valley floor in summer.",
       "The community has a small-town, rural character distinct from the Highway 99 corridor cities.",
       "Springville is about a 25 minute drive from Porterville.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Springville",
+        "paragraphs": [
+          "Springville is a small foothill town, 967 people in the 2020 Census, sitting about 1,024 feet up along the Tule River. Houses up here do not sell like houses on the Valley floor. There are fewer recent sales to compare against, rural homes can run on a private well or septic system, and a buyer's lender may not finance a rural house that needs work.",
+          "A cash sale takes those problems off the table. We buy in 93265 as-is and close at a local title company. We also buy down the hill in [Porterville](/we-buy-houses/porterville)."
+        ]
+      }
     ],
   },
   {
@@ -610,7 +690,7 @@ export const cities: CityData[] = [
     zipCodes: ["93631"],
     neighborhoods: ["Downtown Kingsburg"],
     population: "12,380",
-    description: "We buy houses fast for cash in Kingsburg, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Kingsburg, the Swedish village on Highway 99 between Fresno and Visalia. As-is, no repairs, no fees, and a written offer within 24 hours.",
     marketNote: "Kingsburg leans into its Swedish heritage, with a Scandinavian-themed downtown that's unusual for a Central Valley farm town.",
     quickFacts: [
       "Kingsburg is in southern Fresno County, along Highway 99 between Fresno and Tulare County.",
@@ -618,6 +698,15 @@ export const cities: CityData[] = [
       "Fruit packing and row-crop agriculture anchor the local economy.",
       "Kingsburg hosts an annual Swedish Festival drawing visitors from across the Valley.",
       "The city sits close enough to both Fresno and Visalia to serve as a bedroom community for either.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Kingsburg",
+        "paragraphs": [
+          "Kingsburg is mostly a town of homeowners. About 72% of homes are lived in by their owners, well above the 55.9% California rate, and the median home value is $373,800. So most Kingsburg calls we get are about a long-time family home: a parent moving into care, a house left to the kids, or an owner who wants to move on without fixing decades of wear first.",
+          "We buy those houses in 93631 exactly as they are. If the house came through a parent's estate, our [inherited property guide](/sell-your-house/inherited-property) walks through how that sale works in California."
+        ]
+      }
     ],
   },
   {
@@ -661,7 +750,7 @@ export const cities: CityData[] = [
     zipCodes: ["93636", "93637", "93638"],
     neighborhoods: ["Downtown Madera"],
     population: "66,224",
-    description: "We buy houses fast for cash in Madera, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Madera, the Madera County seat just northwest of Fresno. Any condition, no repairs, no commissions, and a written offer within 24 hours.",
     marketNote: "Madera is the county seat of Madera County and one of the larger cities in the northern San Joaquin Valley.",
     quickFacts: [
       "Madera is the county seat of Madera County, incorporated in 1907.",
@@ -669,6 +758,15 @@ export const cities: CityData[] = [
       "Madera's economy spans agriculture, wine production, and growing logistics and distribution.",
       "The city has grown significantly in recent decades, now one of the larger cities in the northern San Joaquin Valley.",
       "Madera is a short drive from Yosemite National Park's western entrances.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Madera, CA",
+        "paragraphs": [
+          "Madera is the county seat and by far the biggest city in Madera County: 66,224 people in the 2020 Census and about 69,017 by July 2025. The median home value is $359,900, and households average 3.82 people.",
+          "We buy houses in 93636, 93637 and 93638 as-is, and nearby in [Chowchilla](/we-buy-houses/chowchilla) and [Madera Ranchos](/we-buy-houses/madera-ranchos). If the house has a problem attached, see [selling an inherited house in Madera](/we-buy-houses/madera/probate), [selling a Madera house in foreclosure](/we-buy-houses/madera/foreclosure), or [selling with tenants in Madera](/we-buy-houses/madera/with-tenants)."
+        ]
+      }
     ],
   },
   {
@@ -678,7 +776,7 @@ export const cities: CityData[] = [
     zipCodes: ["95340", "95341", "95343"],
     neighborhoods: ["Downtown Merced"],
     population: "86,333",
-    description: "We buy houses fast for cash in Merced, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Merced and across Merced County. Rentals, inherited homes, any condition, no repairs, no fees, and a written offer within 24 hours.",
     marketNote: "Merced is the county seat of Merced County and home to the newest University of California campus, UC Merced.",
     quickFacts: [
       "Merced is the county seat of Merced County, in the northern San Joaquin Valley.",
@@ -686,6 +784,15 @@ export const cities: CityData[] = [
       "The city's economy spans agriculture, education, and healthcare.",
       "Merced is often called the \"Gateway to Yosemite,\" sitting along the route to the park's main entrance.",
       "Merced is one of the larger cities House Junkies serves, with a population well above most Valley cities in this report.",
+    ],
+    searchSections: [
+      {
+        "heading": "Sell My House Fast in Merced County",
+        "paragraphs": [
+          "Merced is growing fast. The Census counted 86,333 people in 2020 and estimates 99,724 by July 2025, a jump of about 15%. It is also a renters' town: only about 46% of homes are lived in by their owners, below the 55.9% California rate.",
+          "If you own a rental here, or a house in [Atwater](/we-buy-houses/atwater), [Livingston](/we-buy-houses/livingston), [Los Banos](/we-buy-houses/los-banos) or [Gustine](/we-buy-houses/gustine), we buy across Merced County for cash and most sales close in about 14 days. For a problem property in town, see [selling an inherited house in Merced](/we-buy-houses/merced/probate) or [selling a Merced house as-is](/we-buy-houses/merced/as-is)."
+        ]
+      }
     ],
   },
   {
@@ -831,7 +938,7 @@ export const cities: CityData[] = [
     zipCodes: ["93610"],
     neighborhoods: ["Downtown Chowchilla"],
     population: "19,039",
-    description: "We buy houses fast for cash in Chowchilla, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Chowchilla, at the north end of Madera County on Highway 99. Any condition, no repairs, no fees, and a written offer within 24 hours.",
     marketNote: "Chowchilla sits along Highway 99 at the northern edge of the San Joaquin Valley, straddling the Madera/Merced county line.",
     quickFacts: [
       "Chowchilla is an incorporated city at the Madera/Merced county line, along Highway 99.",
@@ -839,6 +946,15 @@ export const cities: CityData[] = [
       "Chowchilla is home to two California state prisons for women, significant local employers.",
       "The city gained national attention in 1976 as the site of a notorious school bus kidnapping.",
       "Chowchilla has grown steadily, roughly tripling in population since 1990.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Chowchilla",
+        "paragraphs": [
+          "Chowchilla is one of the few towns we serve that got a little smaller after 2020: 19,039 people in the 2020 Census and an estimated 18,730 in July 2025. It is also spread out, about 1,717 people per square mile across 11.09 square miles.",
+          "When fewer people are moving in, a listed house can sit longer. We buy in 93610 for cash, as-is, so you are not waiting on the market. We also buy in [Madera](/we-buy-houses/madera)."
+        ]
+      }
     ],
   },
   {
@@ -933,7 +1049,7 @@ export const cities: CityData[] = [
     zipCodes: ["95334"],
     neighborhoods: ["Downtown Livingston"],
     population: "14,172",
-    description: "We buy houses fast for cash in Livingston, CA. As-is, any condition, no fees, no repairs.",
+    description: "We buy houses for cash in Livingston, on Highway 99 between Merced and Turlock. As-is, any condition, no fees, and you choose the closing date.",
     marketNote: "Livingston sits along Highway 99 between Merced and Turlock, with an economy built on dairy and food processing.",
     quickFacts: [
       "Livingston is along Highway 99 in northern Merced County, between Merced and Turlock.",
@@ -941,6 +1057,15 @@ export const cities: CityData[] = [
       "Dairy farming surrounds much of the city, typical of this stretch of the Valley.",
       "Livingston has a sizeable Sikh community and temple reflecting the area's agricultural labor history.",
       "The city sits close enough to Merced to share much of its commercial and housing market.",
+    ],
+    searchSections: [
+      {
+        "heading": "We Buy Houses in Livingston",
+        "paragraphs": [
+          "Livingston households are among the largest we see, 4.14 people on average against 2.84 statewide, and the median home value is $372,700. When a house holds a big family, there can be several people on title when it is time to sell.",
+          "We buy houses in 95334 for cash and work with everyone on title, including when the house came through an inheritance. We also buy nearby in [Merced](/we-buy-houses/merced) and [Atwater](/we-buy-houses/atwater)."
+        ]
+      }
     ],
   },
   {

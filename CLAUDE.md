@@ -231,6 +231,16 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07 SEO audit Task 3 (edge-of-page-1 towns: Porterville, Reedley, Kingsburg, Dinuba,
+  Springville, Sanger, Livingston, Chowchilla, Lemoore, Corcoran, Merced, Madera): each has its
+  own hero line and a `searchSections` block in `lib/cities.ts` with H2s matching the Search
+  Console searches ("We Buy Houses in Reedley", "Sell Your House for Cash in Sanger", "Sell My
+  House Fast in Merced County"), written from that town's Census numbers and linking its combo
+  pages and neighbors. 9 towns got Wikipedia-sourced history lines (`about` +
+  `aboutSourceUrl` in `lib/cityFacts.ts`, shown with a source line). Madera's Wikipedia
+  history section is flagged as unreliable, so it only got the name origin. `nearby` in
+  cities.ts pins a town to the top of a page's "We Also Buy Houses Near" list (Porterville
+  and Lindsay now link Springville, which had no nearby links). Titles unchanged.
 - 2026-12-07 SEO audit Task 2 (second pass, Dominic chose D3 "trim"): each combo's statewide
   explanation paragraphs were cut to the local facts plus short links to the full guide, and
   11 generic FAQs that repeated on every city were dropped (the guides keep them). Shared

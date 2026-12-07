@@ -30,6 +30,7 @@ export type CityFacts = {
   elevationFt?: number;
   incorporated?: string;
   about?: string[];
+  aboutSourceUrl?: string; // where the about lines come from, when not sourceUrl
 };
 
 export type Baseline = {
@@ -186,7 +187,14 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 3.29,
     "bachelorsOrHigher": 15.6,
     "landAreaSqMi": 11.09,
-    "densityPerSqMi": 1717.4
+    "densityPerSqMi": 1717.4,
+    "elevationFt": 240,
+    "incorporated": "February 7, 1923",
+    "about": [
+      "The name is an English spelling of \"chaushila,\" the name of a Yokuts people who lived around what is now Madera County.",
+      "The first post office at Chowchilla opened in 1912, eleven years before the city incorporated."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Chowchilla,_California"
   },
   "clovis": {
     "source": "quickfacts",
@@ -231,7 +239,16 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 3.47,
     "bachelorsOrHigher": 3.7,
     "landAreaSqMi": 7.46,
-    "densityPerSqMi": 2995.3
+    "densityPerSqMi": 2995.3,
+    "elevationFt": 207,
+    "incorporated": "August 14, 1914",
+    "about": [
+      "The first post office opened in 1901, and the San Francisco and San Joaquin Valley Railway built the track through town around 1898.",
+      "Land developer Hobart Johnstone Whitley bought 32,000 acres after a 1905 visit and planned to name the town \"Otis.\"",
+      "From 1910 to 1934 the Kings Lake Shore Railroad ran a line from Corcoran toward Tulare Lake.",
+      "In 1933 more than 12,000 farm workers went on strike against cotton growers, and their tent camp held more than 3,000 people."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Corcoran,_California"
   },
   "delano": {
     "source": "quickfacts",
@@ -460,7 +477,15 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 2.87,
     "bachelorsOrHigher": 18.0,
     "landAreaSqMi": 3.72,
-    "densityPerSqMi": 3330.6
+    "densityPerSqMi": 3330.6,
+    "elevationFt": 302,
+    "incorporated": "May 29, 1908",
+    "about": [
+      "Kingsburg started as a railroad town, a flag stop called Kings River Switch on the Central Pacific's Valley Line, finished in 1873.",
+      "The town was called Wheatville in 1874, then Kingsbury, and took the spelling Kingsburg in January 1894.",
+      "The coffee pot water tower was first built in 1911, changed to its coffee pot look in 1985, and stands 122 feet tall."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Kingsburg,_California"
   },
   "lemoore": {
     "source": "quickfacts",
@@ -475,7 +500,16 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 3.08,
     "bachelorsOrHigher": 19.5,
     "landAreaSqMi": 8.81,
-    "densityPerSqMi": 3067.6
+    "densityPerSqMi": 3067.6,
+    "elevationFt": 230,
+    "incorporated": "July 4, 1900",
+    "about": [
+      "Dr. Lovern Lee Moore settled here in April 1871 and laid out a subdivision in early 1872. The post office opened in 1875.",
+      "The Post Office turned down the name \"Latache,\" so the town was named Lemoore, after Dr. Moore.",
+      "The railroad came through in 1877, along Front Street, now E Street.",
+      "Lemoore Army Air Field opened in 1941 as a training field. In 1961 it became Naval Air Station Lemoore."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Lemoore,_California"
   },
   "lindsay": {
     "source": "quickfacts",
@@ -505,7 +539,15 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 4.14,
     "bachelorsOrHigher": 10.9,
     "landAreaSqMi": 3.68,
-    "densityPerSqMi": 3856.3
+    "densityPerSqMi": 3856.3,
+    "elevationFt": 130,
+    "incorporated": "September 11, 1922",
+    "about": [
+      "The town is named for Dr. David Livingstone, the Scottish explorer. A mistake on the post office application dropped the \"e\".",
+      "The Livingston post office opened in 1873, closed in 1882, and opened again in 1883.",
+      "The Southern Pacific Railroad runs through the city near the Merced River."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Livingston,_California"
   },
   "lone-pine": {
     "source": "census2020-wikipedia",
@@ -556,7 +598,13 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 3.82,
     "bachelorsOrHigher": 10.9,
     "landAreaSqMi": 16.48,
-    "densityPerSqMi": 4019.7
+    "densityPerSqMi": 4019.7,
+    "elevationFt": 272,
+    "incorporated": "March 27, 1907",
+    "about": [
+      "Madera is the Spanish word for lumber, a name from its start as a lumber town."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Madera,_California"
   },
   "madera-ranchos": {
     "source": "census2020-wikipedia",
@@ -709,7 +757,16 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 3.21,
     "bachelorsOrHigher": 14.5,
     "landAreaSqMi": 18.65,
-    "densityPerSqMi": 3358.3
+    "densityPerSqMi": 3358.3,
+    "elevationFt": 460,
+    "incorporated": "May 7, 1902",
+    "about": [
+      "Royal Porter Putnam ran a stage stop here called Porter Station in 1860, and the town of Porterville was founded in 1864.",
+      "The town was named for Porter rather than Putnam because another Putnam family already lived south of town.",
+      "The Southern Pacific brought a branch line from Fresno to Porterville in 1888.",
+      "On March 10, 2023, flash floods led the National Weather Service to issue five separate flash flood emergencies for the city."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Porterville,_California"
   },
   "reedley": {
     "source": "quickfacts",
@@ -724,7 +781,15 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 3.45,
     "bachelorsOrHigher": 16.0,
     "landAreaSqMi": 5.51,
-    "densityPerSqMi": 4579.2
+    "densityPerSqMi": 4579.2,
+    "elevationFt": 348,
+    "incorporated": "February 18, 1913",
+    "about": [
+      "Reedley is named for Thomas Law Reed, a Union Civil War veteran who settled here to grow wheat for Gold Rush miners.",
+      "Reed gave land for a railroad station, Southern Pacific named the depot for him, and the town took the name.",
+      "In 1888 Reed gave half of his holdings to the township."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Reedley,_California"
   },
   "ridgecrest": {
     "source": "quickfacts",
@@ -824,7 +889,16 @@ export const cityFacts: Record<string, CityFacts> = {
     "personsPerHousehold": 3.62,
     "bachelorsOrHigher": 13.5,
     "landAreaSqMi": 5.77,
-    "densityPerSqMi": 4615.4
+    "densityPerSqMi": 4615.4,
+    "elevationFt": 371,
+    "incorporated": "May 9, 1911",
+    "about": [
+      "The Sanger Railroad Depot was built in 1887 on the Southern Pacific line between Fresno and Porterville.",
+      "In 1888 the Pacific Improvement Company sold lots here and the first post office opened.",
+      "Sanger is named for Joseph Sanger Jr., an official of the Pacific Improvement Company, a Southern Pacific affiliate.",
+      "In 1949 the U.S. Postal Service named Sanger the \"Nation's Christmas Tree City.\" The old depot became the Sanger Depot Museum in 1977."
+    ],
+    "aboutSourceUrl": "https://en.wikipedia.org/wiki/Sanger,_California"
   },
   "seaside": {
     "source": "quickfacts",

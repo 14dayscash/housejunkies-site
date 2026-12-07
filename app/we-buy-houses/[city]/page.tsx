@@ -77,9 +77,11 @@ export default function CityPage({ params }: { params: { city: string } }) {
   faqs.push(...cityFaq(city.name));
 
   const sameCounty = cities.filter((c) => c.county === city.county && c.slug !== city.slug);
+  const pinned = (city.nearby ?? []).flatMap((s) => cities.filter((c) => c.slug === s));
   const nearby = [
-    ...sameCounty.filter((c) => c.featured),
-    ...sameCounty.filter((c) => !c.featured),
+    ...pinned,
+    ...sameCounty.filter((c) => c.featured && !pinned.includes(c)),
+    ...sameCounty.filter((c) => !c.featured && !pinned.includes(c)),
   ].slice(0, 6);
 
   const countyMatch = counties.find((c) => c.name === city.county);
@@ -180,6 +182,21 @@ export default function CityPage({ params }: { params: { city: string } }) {
           </div>
         </div>
       </Section>
+
+      {city.searchSections && (
+        <Section narrow>
+          {city.searchSections.map((block, bi) => (
+            <div key={block.heading} className={bi > 0 ? "mt-12" : ""}>
+              <h2 className="text-2xl font-bold text-brand-black md:text-3xl">{block.heading}</h2>
+              {block.paragraphs.map((para, i) => (
+                <p key={i} className="mt-4 leading-relaxed text-gray-600">
+                  <RichText text={para} />
+                </p>
+              ))}
+            </div>
+          ))}
+        </Section>
+      )}
 
       {city.longContent && (
         <Section narrow>

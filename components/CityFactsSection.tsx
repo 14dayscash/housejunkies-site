@@ -164,6 +164,15 @@ export function CityFactsSection({ slug, name }: { slug: string; name: string })
           <div className="mt-8">
             <FactList items={about} />
           </div>
+          {f.aboutSourceUrl && (
+            <p className="mt-4 text-center text-xs text-gray-400">
+              Source:{" "}
+              <a href={f.aboutSourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                Wikipedia&apos;s {name} page
+              </a>
+              .
+            </p>
+          )}
         </div>
       )}
     </Section>
