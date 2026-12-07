@@ -12,7 +12,7 @@ import {
   isComboSituation,
 } from "@/lib/combos";
 import { newestFirst, propertiesIn } from "@/lib/properties";
-import { buildComboLocal } from "@/lib/comboLocal";
+import { buildComboLocal, handWritten } from "@/lib/comboLocal";
 import { LeadForm } from "@/components/LeadForm";
 import { PropertyCard } from "@/components/PropertyCard";
 import { RichText } from "@/components/RichText";
@@ -67,6 +67,7 @@ export default function ComboPage({ params }: { params: { city: string; situatio
   if (!combo) notFound();
   // This city's own numbers and purchases for this situation (lib/comboLocal.ts).
   const local = buildComboLocal(city, situation);
+  const ownWords = handWritten[`${city.slug}/${situation}`] ?? [];
   const faqs = [...(local?.faqs ?? []), ...combo.faqs];
 
   // Real purchases in this city. For rentals, lead with multi-family buys.
@@ -116,7 +117,7 @@ export default function ComboPage({ params }: { params: { city: string; situatio
           {local && (
             <>
               <h2 className="mt-10 text-2xl font-bold text-brand-black">{local.heading}</h2>
-              {local.paragraphs.map((p, i) => (
+              {[...ownWords, ...local.paragraphs].map((p, i) => (
                 <p key={i} className="mt-4 leading-relaxed text-gray-600">
                   <RichText text={p} />
                 </p>

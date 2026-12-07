@@ -238,6 +238,10 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
   combo-overlap.mjs, 5-word shingles vs the most similar sibling): core 73.7% -> 67.2%,
   whole body 81.5% -> 75.9%. The 40% target is not met: the statewide explanation block is
   the shared bulk.
+- 2026-12-07: Lead check. A marked test lead sent to the live /api/lead saved to Supabase
+  (with landing_page) and was deleted. So the forms work; the 0 leads since Nov 24 means
+  no website form leads came in, not a broken form. 6 Visalia combo pages got hand-written
+  paragraphs (`handWritten` in lib/comboLocal.ts).
 - 2026-12-07 (Dominic: "Option A", "Push all blog posts"): homepage title is now "Sell Your
   House Fast for Cash in Visalia, CA" (layout adds the brand); old title in app/page.tsx.
   Live: code violations, water damage and mold, hoarder house, probate timeline, probate cost
@@ -486,13 +490,11 @@ WE ARE TRYING TO TAKE OVER, one street and one site at a time.**
 - Internal link block (links to the pages Google has not crawled yet) on the homepage
   and footer. Explained to Dominic, waiting on his yes.
 - SEO audit Dec 2026, waiting on Dominic:
-  - Combo pages are still about 61% shared text vs the 40% target. Next step is hand-written
-    copy per page, Visalia first, if he wants it.
+  - Combo pages are still about 61% shared text vs the 40% target. The 6 Visalia combos now
+    open with 2 hand-written paragraphs each (`handWritten` in `lib/comboLocal.ts`, keyed
+    "city/situation"). Next: Tulare, Porterville, Fresno the same way.
   - The disclosure form (TDS, Civil Code 1102.6) item wording used on the code violations
     page FAQ and draft could not be fetched to recheck (sites blocked); confirm before posting.
-  - 0 leads and 0 contact messages in the current Supabase project since Nov 24. Submit one
-    test lead on the live site and check it lands in `leads` (if not, check the Vercel
-    SUPABASE_SERVICE_ROLE_KEY matches project eivcvkobsaamefnsqyfc).
   - Off-site work from the audit (backlinks, Clever / HomeLight listings, spam link
     disavow, reviews) is his, not code.
 - Blog content push (Dominic plans a big batch). Review push on the Google

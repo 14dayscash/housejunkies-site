@@ -235,3 +235,34 @@ export function buildComboLocal(c: CityData, situation: ComboSituation): ComboLo
     }
   }
 }
+
+// Hand-written paragraphs for the pages that matter most (SEO audit Task 2,
+// next step, Dec 2026). Visalia first: our home market. Keyed "city/situation".
+// Facts here come from lib/localFacts.ts, lib/cityFacts.ts, lib/properties.ts
+// and the live blog posts, nothing new. Add more cities the same way.
+export const handWritten: Record<string, string[]> = {
+  "visalia/probate": [
+    "Most of the probate calls we take come from families who live somewhere else now and inherited a parent's house here in Visalia. The court case runs through Tulare County Superior Court, and the deed and any notices are recorded with the Tulare County Clerk-Recorder on S. Mooney Blvd. You do not have to come to town for every step. We do the walkthrough, send photos, and work with your probate attorney by phone and email.",
+    "We are buying a probate house on Coppola Ave in Visalia right now. It came with $15,000 in unpaid probate attorney fees, delinquent taxes, code charges and a mortgage in foreclosure, and every one of those gets paid out of escrow at closing. Our probate team, Stephanie Young (paralegal) and Michael Brown (attorney), handles that kind of file every week. If you want the full step-by-step, read [how long a probate sale takes in Tulare County](/blog/how-long-probate-house-sale-tulare-county).",
+  ],
+  "visalia/foreclosure": [
+    "If you are behind on a Visalia house, the notices that start the clock (the notice of default and later the notice of trustee's sale) are recorded with the Tulare County Clerk-Recorder. That means they are public, and that is why your mailbox suddenly fills up with letters from investors. Take a breath. Until the sale date, you still own the house and you can still sell it.",
+    "With a Visalia median home value of $371,500, a lot of owners who are behind still have equity, and a sale pays off the loan and the past-due amount at closing so the rest goes to you. If you are thinking about every option, including a loan modification, our post on [facing foreclosure in Visalia](https://www.dominicmcclelland.com/blog/facing-foreclosure-visalia) walks through five of them with the pros and cons.",
+  ],
+  "visalia/as-is": [
+    "Visalia has everything from older homes near downtown to newer houses on the north side, and as-is calls come from both. One of our recent Visalia buys is a 3 bedroom, 1,150 square foot house on S Crumal St built in 1970. Another is a 550 square foot, 1 bedroom house on Lincoln Rd built in 1949, which we have since sold. Different houses, same deal: the owner did not fix anything first.",
+    "Selling as-is to us means no repair list from a buyer's inspector and no appraisal from a buyer's lender. We price the work using what House Junkies Construction actually pays to do it, and you can see [how we calculate your offer](/how-we-calculate-your-offer) before you ever call. If the house is in good shape, we will tell you to list it instead.",
+  ],
+  "visalia/fire-damage": [
+    "After a fire in Visalia, the house usually cannot be lived in until it is rebuilt to code, and rebuilding means plans, City building permits and inspections. The water used to put the fire out can leave water damage too. Meanwhile, many owners are stuck paying the mortgage, insurance and rent somewhere else at the same time.",
+    "We buy fire damaged houses in Visalia with or without an open insurance claim, and our own licensed crew, House Junkies Construction (CA LIC #1077593), does the rebuild after closing. If the house also has water damage from the fire hoses, read our post on [selling a house with water damage in Visalia](/blog/sell-water-damaged-house-mold-disclosure-visalia).",
+  ],
+  "visalia/with-tenants": [
+    "About 39% of Visalia homes are rented, and the median rent is $1,490 a month (Census Bureau), so a lot of our Visalia calls come from landlords. Some have a great tenant and just want out of being a landlord. Some have a tenant who stopped paying. Either way, a sale does not end the lease, which is why most buyers who want to move in will pass on an occupied rental.",
+    "We buy Visalia rentals with the tenant still there and take over as the landlord, so you do not have to serve notices or wait out an eviction before you sell. If the house also has problems the City has written up, see [selling a house with code violations in Visalia](/we-buy-houses/visalia/code-violations).",
+  ],
+  "visalia/code-violations": [
+    "Inside Visalia city limits, code cases go to the Neighborhood Preservation Division at (559) 713-4534, and weeds, junk and fire hazards go to the Visalia Fire Department. In 2026 the City changed its rules: the time you get to fix a problem now depends on how serious it is, and owners have 60 working days to appeal a notice of correction.",
+    "If the City cleans up the property and the bill goes unpaid, those costs can become a lien. We see that often, and it does not stop a sale: recorded code liens are paid at closing through escrow. For the whole picture, including what you have to tell a buyer, read [selling a house with code violations in California](/blog/sell-house-with-code-violations-california).",
+  ],
+};
